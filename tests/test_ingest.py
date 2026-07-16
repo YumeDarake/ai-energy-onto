@@ -107,3 +107,90 @@ class TestSaveFilings:
             assert dest.exists()
             loaded = json.loads(dest.read_text())
         assert loaded == filings
+
+
+class TestSaveFilingText:
+    def test_default_suffix_matches_legacy_filename(self):
+        filing = {"accession": "0001234-26-000099", "form": "6-K"}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = edgar.save_filing_text("CCJ", filing, "body text", Path(tmp), max_chars=1000)
+        assert dest.name == "6-K_0001234-26-000099.txt"
+
+    def test_exhibit_suffix_produces_distinct_filename(self):
+        filing = {"accession": "0001234-26-000099", "form": "6-K"}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = edgar.save_filing_text(
+                "CCJ", filing, "exhibit text", Path(tmp), max_chars=1000, suffix="_ex1"
+            )
+        assert dest.name == "6-K_0001234-26-000099_ex1.txt"
+
+
+class TestFetchExhibitUrls:
+    def _mock_index_response(self, names: list[str]) -> MagicMock:
+        resp = MagicMock()
+        resp.json.return_value = {"directory": {"item": [{"name": n} for n in names]}}
+        resp.raise_for_status.return_value = None
+        return resp
+
+    def test_excludes_primary_doc_and_index_and_images(self):
+        names = [
+            "0001234-26-000099-index.html",
+            "0001234-26-000099.txt",
+            "d123d6k.htm",          # primary doc — excluded
+            "d123dex991.htm",       # real exhibit — kept
+            "g123chart.jpg",        # image — excluded
+        ]
+        with patch("src.ingest.edgar.requests.get", return_value=self._mock_index_response(names)):
+            urls = edgar.fetch_exhibit_urls("0001009001", "0001234-26-000099", "d123d6k.htm", max_exhibits=5)
+        assert len(urls) == 1
+        assert urls[0].endswith("d123dex991.htm")
+
+    def test_finds_pdf_exhibit(self):
+        names = ["d123d6k.htm", "d123dex991.pdf"]
+        with patch("src.ingest.edgar.requests.get", return_value=self._mock_index_response(names)):
+            urls = edgar.fetch_exhibit_urls("0001009001", "0001234-26-000099", "d123d6k.htm", max_exhibits=5)
+        assert urls[0].endswith(".pdf")
+
+    def test_respects_max_exhibits_cap(self):
+        names = ["d123d6k.htm", "a-ex1.htm", "b-ex2.htm", "c-ex3.htm"]
+        with patch("src.ingest.edgar.requests.get", return_value=self._mock_index_response(names)):
+            urls = edgar.fetch_exhibit_urls("0001009001", "0001234-26-000099", "d123d6k.htm", max_exhibits=2)
+        assert len(urls) == 2
+
+    def test_returns_empty_list_on_fetch_failure(self):
+        with patch("src.ingest.edgar.requests.get", side_effect=RuntimeError("network error")):
+            urls = edgar.fetch_exhibit_urls("0001009001", "0001234-26-000099", "d123d6k.htm", max_exhibits=5)
+        assert urls == []
+
+
+class TestFetchFilingTextPdf:
+    def test_pdf_content_type_routes_to_pdf_extraction(self):
+        resp = MagicMock()
+        resp.headers = {"content-type": "application/pdf"}
+        resp.content = b"%PDF-fake-bytes"
+        resp.raise_for_status.return_value = None
+        with patch("src.ingest.edgar.requests.get", return_value=resp), \
+             patch("src.ingest.edgar._extract_pdf_text", return_value="extracted pdf text") as mock_extract:
+            result = edgar.fetch_filing_text("https://sec.gov/fake/ex991.pdf")
+        mock_extract.assert_called_once_with(b"%PDF-fake-bytes")
+        assert result == "extracted pdf text"
+
+    def test_pdf_url_suffix_routes_to_pdf_extraction_even_without_content_type(self):
+        resp = MagicMock()
+        resp.headers = {"content-type": ""}
+        resp.content = b"%PDF-fake-bytes"
+        resp.raise_for_status.return_value = None
+        with patch("src.ingest.edgar.requests.get", return_value=resp), \
+             patch("src.ingest.edgar._extract_pdf_text", return_value="extracted pdf text") as mock_extract:
+            result = edgar.fetch_filing_text("https://sec.gov/fake/EX991.PDF")
+        mock_extract.assert_called_once()
+        assert result == "extracted pdf text"
+
+    def test_html_still_stripped_not_routed_to_pdf(self):
+        resp = MagicMock()
+        resp.headers = {"content-type": "text/html"}
+        resp.text = "<p>Hello <b>world</b></p>"
+        resp.raise_for_status.return_value = None
+        with patch("src.ingest.edgar.requests.get", return_value=resp):
+            result = edgar.fetch_filing_text("https://sec.gov/fake/doc.htm")
+        assert result == "Hello world"

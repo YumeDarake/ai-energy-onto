@@ -256,7 +256,14 @@ class TestBuildReport:
     def test_report_flags_provisional_tickers(self):
         report = build_report(self._make_candidates())
         assert "잠정" in report
-        assert "ETN" in report.split("⚠ 잠정 판정 종목:")[1].splitlines()[0]
+        assert "ETN" in report.split("⚠ 잠정 판정 종목(flash-lite, 저품질 우려):")[1].splitlines()[0]
+
+    def test_report_flags_empty_graph_data_separately(self):
+        candidates = self._make_candidates()
+        candidates.loc[candidates["ticker"] == "ETN", "n_triples"] = 0
+        report = build_report(candidates)
+        assert "그래프 데이터 없음(재추출 대기)" in report
+        assert "ETN" in report.split("그래프 데이터 없음(재추출 대기):")[1].splitlines()[0]
 
     def test_report_shows_evidence(self):
         report = build_report(self._make_candidates())

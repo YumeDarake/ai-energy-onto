@@ -20,6 +20,9 @@ ingest:
     - "6-K"    # 캐나다 기업 이벤트 공시 (8-K 상당, CCJ)
   edgar_text_8k_count: 3    # 본문 다운로드할 최근 8-K 건수
   edgar_text_max_chars: 200000  # 파일당 최대 저장 글자수
+  edgar_exhibit_form_types:     # primaryDocument가 커버시트뿐이라 exhibit(EX-99.1 등)을 별도로 받아야 하는 서식
+    - "6-K"    # 외국 민간 발행인(CCJ) — 실질 내용이 EX-99.1 HTML/PDF exhibit에 있음
+  edgar_exhibit_max_per_filing: 2  # 필링당 받아올 exhibit 최대 개수
 
 ta:
   rsi_period: 14
@@ -36,7 +39,7 @@ extract:
     VST: "gemini-2.5-flash"
     GEV: "gemini-2.5-flash"
     VRT: "gemini-2.5-flash"
-    OKLO: "gemini-2.5-flash-lite"  # 재추출 예정 — Stage5 순위 잠정
+    OKLO: "gemini-2.5-flash"    # 2026-07-14 flash로 재추출 완료 (101 -> 335 트리플)
     SMR: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
     CCJ: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
     ETN: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정

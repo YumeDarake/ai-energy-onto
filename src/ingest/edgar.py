@@ -197,31 +197,89 @@ def _strip_html_sections(raw: str) -> str:
     return raw.strip()
 
 
+def _extract_pdf_text(content: bytes) -> str:
+    """Extract plain text from PDF file bytes.
+
+    Args:
+        content: Raw PDF file bytes.
+
+    Returns:
+        Page texts joined by blank lines. Pages that fail to extract
+        (scanned/image-only pages) contribute an empty string.
+    """
+    from io import BytesIO
+
+    from pypdf import PdfReader
+
+    reader = PdfReader(BytesIO(content))
+    pages = [page.extract_text() or "" for page in reader.pages]
+    return "\n\n".join(pages).strip()
+
+
 def fetch_filing_text(url: str) -> str | None:
     """Download a filing document and return clean plain text.
 
-    HTML documents are stripped of markup. Plain-text and XML documents
-    are returned as-is (XML tags are stripped the same way).
+    HTML documents are stripped of markup. PDF documents (common for
+    foreign-filer 6-K exhibits) have their text extracted page by page.
+    Plain-text and XML documents are returned with markup stripped.
 
     Args:
         url: Direct URL to the filing document on sec.gov.
 
     Returns:
-        Cleaned text string, or ``None`` on network / HTTP failure.
+        Cleaned text string, or ``None`` on network / HTTP / parse failure.
     """
     try:
         time.sleep(_RATE_LIMIT_SEC)
         resp = requests.get(url, headers=_HEADERS, timeout=30)
         resp.raise_for_status()
         content_type = resp.headers.get("content-type", "")
-        raw = resp.text
-        if "html" in content_type or url.lower().endswith((".htm", ".html")):
-            return _strip_html(raw)
-        # XML or plain text — strip any markup that may be present
-        return _strip_html(raw)
+        if "pdf" in content_type.lower() or url.lower().endswith(".pdf"):
+            return _extract_pdf_text(resp.content)
+        # HTML, XML, or plain text — strip any markup that may be present
+        return _strip_html(resp.text)
     except Exception as exc:
         logger.error("Text fetch failed %s — %s", url, exc)
         return None
+
+
+def fetch_exhibit_urls(cik: str, accession: str, primary_doc: str, max_exhibits: int) -> list[str]:
+    """List exhibit document URLs for an accession, excluding the primary document.
+
+    Foreign private issuers (6-K) often file only a thin cover sheet as the
+    primary document, with the substantive press release / MD&A in a
+    separate exhibit (e.g. EX-99.1, as HTML or PDF). This walks the
+    accession's directory index to find those exhibits.
+
+    Args:
+        cik:          10-digit zero-padded CIK.
+        accession:    Accession number with dashes.
+        primary_doc:  Filename of the primary document, excluded from results.
+        max_exhibits: Maximum number of exhibit URLs to return.
+
+    Returns:
+        URLs of exhibit documents (.htm/.html/.pdf), excluding the primary
+        document, index pages, and non-text assets (images, XML schemas).
+    """
+    cik_int = str(int(cik))
+    acc_nodash = accession.replace("-", "")
+    index_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/index.json"
+    try:
+        time.sleep(_RATE_LIMIT_SEC)
+        resp = requests.get(index_url, headers=_HEADERS, timeout=15)
+        resp.raise_for_status()
+        items = resp.json().get("directory", {}).get("item", [])
+    except Exception as exc:
+        logger.warning("Exhibit index fetch failed %s/%s — %s", cik, accession, exc)
+        return []
+
+    exhibit_names = [
+        item["name"] for item in items
+        if item["name"] != primary_doc
+        and item["name"].lower().endswith((".htm", ".html", ".pdf"))
+        and "index" not in item["name"].lower()
+    ][:max_exhibits]
+    return [_build_doc_url(cik, accession, name) for name in exhibit_names]
 
 
 def select_texts_to_fetch(filings: list[dict], n_8k: int = 3) -> list[dict]:
@@ -244,8 +302,10 @@ def select_texts_to_fetch(filings: list[dict], n_8k: int = 3) -> list[dict]:
     return eights + annual
 
 
-def save_filing_text(ticker: str, filing: dict, text: str, out_dir: Path, max_chars: int) -> Path:
-    """Write cleaned filing text to ``data/filings/{ticker}/{form}_{accession}.txt``.
+def save_filing_text(
+    ticker: str, filing: dict, text: str, out_dir: Path, max_chars: int, suffix: str = ""
+) -> Path:
+    """Write cleaned filing text to ``data/filings/{ticker}/{form}_{accession}{suffix}.txt``.
 
     Args:
         ticker:    Ticker symbol (used as sub-directory name).
@@ -253,6 +313,8 @@ def save_filing_text(ticker: str, filing: dict, text: str, out_dir: Path, max_ch
         text:      Cleaned plain text to save.
         out_dir:   Base filings output directory.
         max_chars: Maximum characters to write (text is truncated if longer).
+        suffix:    Filename suffix before ``.txt`` (e.g. ``"_ex1"`` for an
+                    exhibit document), default "" keeps the primary-doc name.
 
     Returns:
         Path to the written ``.txt`` file.
@@ -260,7 +322,7 @@ def save_filing_text(ticker: str, filing: dict, text: str, out_dir: Path, max_ch
     ticker_dir = out_dir / ticker
     ticker_dir.mkdir(parents=True, exist_ok=True)
     safe_acc = filing["accession"].replace("/", "_")
-    dest = ticker_dir / f"{filing['form']}_{safe_acc}.txt"
+    dest = ticker_dir / f"{filing['form']}_{safe_acc}{suffix}.txt"
     dest.write_text(text[:max_chars], encoding="utf-8")
     return dest
 
@@ -359,6 +421,8 @@ def run_texts(tickers_subset: list[str] | None = None) -> dict[str, list[Path]]:
     ticker_list: list[str] = tickers_subset or config.tickers()
     n_8k: int = cfg["ingest"].get("edgar_text_8k_count", 3)
     max_chars: int = cfg["ingest"].get("edgar_text_max_chars", 200_000)
+    exhibit_forms: set[str] = set(cfg["ingest"].get("edgar_exhibit_form_types", []))
+    max_exhibits: int = cfg["ingest"].get("edgar_exhibit_max_per_filing", 2)
     edgar_dir: Path = config.path("raw_edgar")
     filings_dir: Path = config.path("filings")
 
@@ -400,6 +464,31 @@ def run_texts(tickers_subset: list[str] | None = None) -> dict[str, list[Path]]:
                         "%s [%s %s]: %d chars → %s",
                         ticker, filing["form"], filing["filed"], min(len(text), max_chars), dest.name,
                     )
+
+                if filing["form"] not in exhibit_forms:
+                    continue
+                exhibit_urls = fetch_exhibit_urls(
+                    cik, filing["accession"], filing["primaryDocument"], max_exhibits
+                )
+                for i, ex_url in enumerate(exhibit_urls, start=1):
+                    try:
+                        ex_text = fetch_filing_text(ex_url)
+                        if not ex_text:
+                            continue
+                        ex_dest = save_filing_text(
+                            ticker, filing, ex_text, filings_dir, max_chars, suffix=f"_ex{i}"
+                        )
+                        saved.append(ex_dest)
+                        logger.info(
+                            "%s [%s %s]: exhibit %d, %d chars → %s",
+                            ticker, filing["form"], filing["filed"],
+                            i, min(len(ex_text), max_chars), ex_dest.name,
+                        )
+                    except Exception as exc:
+                        logger.warning(
+                            "%s [%s %s]: exhibit %d fetch failed — %s",
+                            ticker, filing["form"], filing["filed"], i, exc,
+                        )
 
             results[ticker] = saved
 

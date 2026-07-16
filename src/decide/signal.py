@@ -105,7 +105,9 @@ def build_report(candidates: pd.DataFrame) -> str:
 
     buy_tickers = candidates[candidates["decision"] == "BUY"]["ticker"].tolist()
     watch_tickers = candidates[candidates["decision"] == "WATCH"]["ticker"].tolist()
-    provisional_tickers = candidates[candidates["provisional"]]["ticker"].tolist()
+    provisional = candidates[candidates["provisional"]]
+    empty_tickers = provisional[provisional["n_triples"] == 0]["ticker"].tolist()
+    sparse_tickers = provisional[provisional["n_triples"] > 0]["ticker"].tolist()
 
     lines += [
         "",
@@ -120,12 +122,19 @@ def build_report(candidates: pd.DataFrame) -> str:
     else:
         lines.append(f"## 매수 후보: 현재 없음 (WATCH 모니터링: {', '.join(watch_tickers) or '없음'})")
 
-    if provisional_tickers:
+    if empty_tickers:
         lines += [
             "",
-            f"## ⚠ 잠정 판정 종목: {', '.join(provisional_tickers)}",
-            "flash-lite로 추출되어 트리플 수가 적습니다 — 낮은 graph_score가 "
-            "\"진짜 테마 약함\"인지 \"추출 누락\"인지 재추출 전까지는 확정할 수 없습니다.",
+            f"## ⚠ 그래프 데이터 없음(재추출 대기): {', '.join(empty_tickers)}",
+            "트리플 0개 — graph_score=0/IGNORE는 \"테마 확인됨: 약함\"이 아니라 "
+            "\"아직 확인 안 됨\"입니다. flash 재추출 전까지 이 종목들의 판정은 무의미합니다.",
+        ]
+    if sparse_tickers:
+        lines += [
+            "",
+            f"## ⚠ 잠정 판정 종목(flash-lite, 저품질 우려): {', '.join(sparse_tickers)}",
+            "낮은 graph_score가 \"진짜 테마 약함\"인지 \"추출 누락\"인지 "
+            "재추출 전까지는 확정할 수 없습니다.",
         ]
 
     return "\n".join(lines) + "\n"
