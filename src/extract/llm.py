@@ -28,7 +28,6 @@ logger = logging.getLogger(__name__)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-_GEMINI_MODEL = "gemini-2.5-flash"
 _RATE_LIMIT_SEC = 4.0        # Gemini free tier: ≤15 RPM → 4 s minimum gap between calls
 _REQUEST_TIMEOUT_MS = 120_000  # http_options timeout unit is MILLISECONDS; 120 s per call
 _MAX_RETRIES = 3             # per-file call retry limit (network errors / 5xx)
@@ -92,12 +91,12 @@ class GeminiProvider:
     Features per-call timeout and capped retry with 429-aware backoff.
     """
 
-    def __init__(self, api_key: str, model: str = _GEMINI_MODEL) -> None:
+    def __init__(self, api_key: str, model: str) -> None:
         """Initialise the Gemini client with a hard per-request timeout.
 
         Args:
             api_key: Gemini API key (from ``GEMINI_API_KEY`` env var).
-            model:   Gemini model ID (default ``gemini-2.5-flash``).
+            model:   Gemini model ID (e.g. ``gemini-2.5-flash``).
         """
         from google import genai
         from google.genai import types
@@ -361,7 +360,9 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
         logger.error("GEMINI_API_KEY not set in .env — Stage 3 skipped")
         return {}
 
-    provider = GeminiProvider(api_key=api_key)
+    model = os.getenv("GEMINI_MODEL") or config.load()["extract"]["gemini_model"]
+    logger.info("Using Gemini model: %s", model)
+    provider = GeminiProvider(api_key=api_key, model=model)
     filings_dir: Path = config.path("filings")
     processed_dir: Path = config.path("processed")
     processed_dir.mkdir(parents=True, exist_ok=True)

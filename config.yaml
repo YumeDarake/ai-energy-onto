@@ -29,6 +29,9 @@ ta:
   bbands_period: 20
   bbands_std: 2.0
 
+extract:
+  gemini_model: "gemini-2.5-flash"  # 무료 티어 일일 20회/모델 한도 — GEMINI_MODEL env로 임시 override 가능
+
 screen:
   rsi_oversold: 35
   rsi_overbought: 70
