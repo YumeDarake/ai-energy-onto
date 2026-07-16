@@ -24,6 +24,31 @@ _RATE_LIMIT_SEC = 0.11  # SEC fair-use: ≤10 req/s
 # Form types that count as "annual report" for text selection
 _ANNUAL_FORMS = {"10-K", "20-F", "40-F"}
 
+# 10-K section extraction -------------------------------------------------------
+# Item numbers we want to extract from 10-K / 40-F filings
+_WANT_ITEMS = {"1", "1A", "7"}
+# Maps item ID -> output filename suffix
+_SECTION_LABEL = {"1": "Item1", "1A": "Item1A", "7": "Item7"}
+# Max characters saved per section (~7.5 K tokens).  60 K caused 504 timeouts.
+_MAX_CHARS_PER_SECTION = 30_000
+
+# Matches "ITEM 1", "Item 1A", "ITEM 7A" etc. at the start of a line.
+# Alternation order matters: "1A" before "1", "7A" before "7"
+_ITEM_HEADER = re.compile(
+    r"(?:^|\n)\s*ITEM\s+"
+    r"(1A|1B|1|7A|7|2|3|4|5|6|8|9A|9|1[0-5])"
+    r"[\s.\-]",
+    re.MULTILINE | re.IGNORECASE,
+)
+
+# Block-level HTML tags whose closing tag should become a newline so that
+# Item headers survive whitespace collapsing in 10-K section extraction.
+_BLOCK_TAGS = re.compile(
+    r"</?\s*(?:p|div|h[1-6]|li|tr|td|th|br|section|article|header|footer)"
+    r"(?:\s[^>]*)?>",
+    re.IGNORECASE,
+)
+
 
 # ---------------------------------------------------------------------------
 # Metadata helpers (unchanged from before)
@@ -147,6 +172,31 @@ def _strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", raw).strip()
 
 
+def _strip_html_sections(raw: str) -> str:
+    """Strip HTML while preserving newlines at block-element boundaries.
+
+    Unlike :func:`_strip_html`, this variant replaces closing block tags
+    (``</p>``, ``</div>``, ``<br>``, etc.) with ``\\n`` before stripping
+    remaining tags.  The result retains line breaks that mark section
+    boundaries, which is required for reliable 10-K Item header detection.
+
+    Args:
+        raw: Raw HTML string from a 10-K filing document.
+
+    Returns:
+        Plain text with line-boundary newlines preserved and HTML entities
+        decoded.  Runs of spaces are collapsed; multiple blank lines are
+        reduced to two newlines.
+    """
+    raw = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", raw, flags=re.DOTALL | re.IGNORECASE)
+    raw = _BLOCK_TAGS.sub("\n", raw)          # block closes → newline
+    raw = re.sub(r"<[^>]+>", " ", raw)        # remaining tags → space
+    raw = _html.unescape(raw)
+    raw = re.sub(r"[^\S\n]+", " ", raw)       # collapse spaces (not newlines)
+    raw = re.sub(r"\n{3,}", "\n\n", raw)      # max 2 consecutive newlines
+    return raw.strip()
+
+
 def fetch_filing_text(url: str) -> str | None:
     """Download a filing document and return clean plain text.
 
@@ -213,6 +263,41 @@ def save_filing_text(ticker: str, filing: dict, text: str, out_dir: Path, max_ch
     dest = ticker_dir / f"{filing['form']}_{safe_acc}.txt"
     dest.write_text(text[:max_chars], encoding="utf-8")
     return dest
+
+
+# ---------------------------------------------------------------------------
+# 10-K section extraction
+# ---------------------------------------------------------------------------
+
+def _extract_10k_sections(text: str) -> dict[str, str]:
+    """Split 10-K plain text into Item sections using regex header detection.
+
+    Uses the longest match per item number so that Table-of-Contents one-liners
+    are ignored in favour of the actual section bodies.
+
+    Args:
+        text: Plain-text content of a stripped 10-K or 40-F document.
+
+    Returns:
+        Dict mapping item ID ("1", "1A", "7") to section text, each capped at
+        :data:`_MAX_CHARS_PER_SECTION`.  Sections shorter than 500 chars are
+        treated as TOC entries and skipped.
+    """
+    matches = list(_ITEM_HEADER.finditer(text))
+    best: dict[str, tuple[str, int]] = {}  # item_id -> (content, original_length)
+
+    for i, m in enumerate(matches):
+        item_id = m.group(1)
+        if item_id not in _WANT_ITEMS:
+            continue
+        start = m.end()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        content = text[start:end].strip()
+        # Skip TOC entries (short) — keep only the longest occurrence per item
+        if len(content) >= 500 and (item_id not in best or len(content) > best[item_id][1]):
+            best[item_id] = (content[:_MAX_CHARS_PER_SECTION], len(content))
+
+    return {k: v[0] for k, v in best.items()}
 
 
 # ---------------------------------------------------------------------------
@@ -326,9 +411,126 @@ def run_texts(tickers_subset: list[str] | None = None) -> dict[str, list[Path]]:
     return results
 
 
+def run_10k_sections(tickers_subset: list[str] | None = None) -> dict[str, list[Path]]:
+    """Download full 10-K/40-F text and save Item 1 / 1A / 7 as separate files.
+
+    Re-downloads the primary document without the 200 K char cap used by
+    :func:`run_texts`, so that MD&A (Item 7) — which appears late in the
+    document — is always captured.  Each section is capped at
+    :data:`_MAX_CHARS_PER_SECTION` characters before saving.
+
+    When section parsing fails (e.g. unusual 40-F structure), the function
+    falls back to writing a truncated full-text file for that section slot.
+
+    Output filename pattern: ``data/filings/{ticker}/{form}_Item{N}.txt``
+
+    Args:
+        tickers_subset: Tickers to process; defaults to all configured tickers.
+
+    Returns:
+        Mapping of ticker -> list of saved section file paths.
+    """
+    import sys as _sys
+    if hasattr(_sys.stdout, "reconfigure"):
+        _sys.stdout.reconfigure(encoding="utf-8")
+
+    edgar_dir: Path = config.path("raw_edgar")
+    filings_dir: Path = config.path("filings")
+    ticker_list = tickers_subset or config.tickers()
+    results: dict[str, list[Path]] = {}
+
+    try:
+        cik_map = _get_cik_map()
+    except Exception as exc:
+        logger.error("Failed to load SEC CIK map: %s", exc)
+        return {}
+
+    for ticker in ticker_list:
+        try:
+            cik = cik_map.get(ticker.upper())
+            if not cik:
+                logger.warning("%s: CIK not found", ticker)
+                continue
+
+            meta_file = edgar_dir / ticker / "filings.json"
+            if not meta_file.exists():
+                logger.warning("%s: filings metadata missing — run edgar.run() first", ticker)
+                continue
+
+            with open(meta_file, encoding="utf-8") as fh:
+                all_filings: list[dict] = json.load(fh)
+
+            annual = [
+                f for f in all_filings
+                if f["form"] in _ANNUAL_FORMS and f.get("primaryDocument")
+            ][:1]
+            if not annual:
+                logger.warning("%s: no 10-K/40-F filing found", ticker)
+                continue
+
+            filing = annual[0]
+            form_type = filing["form"]
+            url = _build_doc_url(cik, filing["accession"], filing["primaryDocument"])
+
+            print(f"[{ticker}] {form_type} ({filing['filed']}) 다운로드 중...", flush=True)
+            # Use section-aware stripper so Item headers survive whitespace collapse
+            try:
+                import time as _time
+                _time.sleep(_RATE_LIMIT_SEC)
+                _resp = __import__("requests").get(url, headers=_HEADERS, timeout=60)
+                _resp.raise_for_status()
+                text = _strip_html_sections(_resp.text)
+            except Exception as _exc:
+                logger.error("%s: 10-K download failed — %s", ticker, _exc)
+                text = None
+            if not text:
+                logger.error("%s: 10-K download failed", ticker)
+                print(f"[{ticker}] 다운로드 실패\n", flush=True)
+                continue
+
+            print(f"[{ticker}] {len(text):,}자 수신 -> 섹션 파싱 중...", flush=True)
+            sections = _extract_10k_sections(text)
+
+            ticker_dir = filings_dir / ticker
+            ticker_dir.mkdir(parents=True, exist_ok=True)
+            saved: list[Path] = []
+
+            for item_id, label in _SECTION_LABEL.items():
+                dest = ticker_dir / f"{form_type}_{label}.txt"
+                if item_id in sections:
+                    dest.write_text(sections[item_id], encoding="utf-8")
+                    saved.append(dest)
+                    logger.info(
+                        "%s [%s]: %d chars -> %s",
+                        ticker, label, len(sections[item_id]), dest.name,
+                    )
+                    print(
+                        f"  [{ticker}] {label}: {len(sections[item_id]):,}자 -> {dest.name}",
+                        flush=True,
+                    )
+                else:
+                    logger.warning("%s: %s section not found — saving truncated full text", ticker, label)
+                    dest.write_text(text[:_MAX_CHARS_PER_SECTION], encoding="utf-8")
+                    saved.append(dest)
+                    print(
+                        f"  [{ticker}] {label}: 섹션 미검출 -> 전문 {_MAX_CHARS_PER_SECTION:,}자 저장",
+                        flush=True,
+                    )
+
+            results[ticker] = saved
+            print(f"[{ticker}] {len(saved)}/3 섹션 저장\n", flush=True)
+
+        except Exception as exc:
+            logger.error("%s: 10-K section extraction failed — %s", ticker, exc)
+            print(f"[{ticker}] FAILED: {exc}\n", flush=True)
+
+    return results
+
+
 if __name__ == "__main__":
     import sys
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     subset = sys.argv[1:] or None
     run()
     run_texts(subset)
+    run_10k_sections(subset)

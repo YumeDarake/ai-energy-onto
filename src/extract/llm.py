@@ -327,9 +327,11 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
             filing_files = (
                 sorted(ticker_dir.glob("8-K_*.txt"))
                 + sorted(ticker_dir.glob("6-K_*.txt"))
+                + sorted(ticker_dir.glob("10-K_Item*.txt"))
+                + sorted(ticker_dir.glob("40-F_Item*.txt"))
             )
             if not filing_files:
-                logger.warning("%s: no 8-K/6-K text files found — skip", ticker)
+                logger.warning("%s: no filing text files found — skip", ticker)
                 continue
 
             total = len(filing_files)
