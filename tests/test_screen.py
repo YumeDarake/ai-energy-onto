@@ -33,8 +33,8 @@ def _make_indicators_df(
     cols = {
         "RSI_14": [rsi, rsi],
         "MACDh_12_26_9": [macd_hist_prev, macd_hist_now],
-        "BBL_20_2.0": [bb_lower, bb_lower],
-        "BBU_20_2.0": [bb_lower + 20, bb_lower + 20],
+        "BBL_20_2.0_2.0": [bb_lower, bb_lower],
+        "BBU_20_2.0_2.0": [bb_lower + 20, bb_lower + 20],
         "close": [close, close],
         "volume": [volume, volume],
     }
