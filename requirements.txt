@@ -1,0 +1,9 @@
+yfinance>=0.2.40
+pandas>=2.2.0
+pandas-ta>=0.3.14b
+pyarrow>=15.0.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+requests>=2.31.0
+pydantic>=2.7.0
+google-genai>=1.0.0

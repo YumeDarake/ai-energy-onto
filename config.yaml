@@ -1,0 +1,42 @@
+tickers:
+  - CEG   # Constellation Energy — 원전 운영
+  - VST   # Vistra Energy — 원전+가스 전력
+  - GEV   # GE Vernova — 전력 장비
+  - VRT   # Vertiv Holdings — 데이터센터 인프라
+  - OKLO  # Oklo — 소형모듈원자로(SMR) 스타트업
+  - SMR   # NuScale Power — SMR
+  - CCJ   # Cameco — 우라늄 생산
+  - ETN   # Eaton — 전력 관리
+
+ingest:
+  price_period: "2y"          # yfinance 조회 기간
+  price_interval: "1d"        # 일봉
+  edgar_form_types:           # 수집할 SEC 공시 유형
+    - "10-K"
+    - "10-Q"
+    - "8-K"
+    - "20-F"   # 외국법인 연간보고서
+    - "40-F"   # 캐나다 기업 연간보고서 (CCJ)
+    - "6-K"    # 캐나다 기업 이벤트 공시 (8-K 상당, CCJ)
+  edgar_text_8k_count: 3    # 본문 다운로드할 최근 8-K 건수
+  edgar_text_max_chars: 200000  # 파일당 최대 저장 글자수
+
+ta:
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  bbands_period: 20
+  bbands_std: 2.0
+
+screen:
+  rsi_oversold: 35
+  rsi_overbought: 70
+  min_avg_volume: 500000      # 최소 일평균 거래량
+
+paths:
+  raw_price: "data/raw/price"
+  raw_edgar: "data/raw/edgar"
+  filings: "data/filings"
+  processed: "data/processed"
+  reports: "data/reports"
