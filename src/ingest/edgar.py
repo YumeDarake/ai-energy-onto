@@ -5,21 +5,35 @@ from __future__ import annotations
 import html as _html
 import json
 import logging
+import os
 import re
 import time
 from pathlib import Path
 
 import requests
+from dotenv import load_dotenv
 
 from src import config
 
+load_dotenv()
 logger = logging.getLogger(__name__)
 
 _TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 _SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 _ARCHIVES_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc_nodash}/{doc}"
-_HEADERS = {"User-Agent": "ai-energy-onto research@example.com"}
+_USER_AGENT_FALLBACK = "ai-energy-onto research@example.com"  # placeholder — SEC will eventually 403 this
 _RATE_LIMIT_SEC = 0.11  # SEC fair-use: ≤10 req/s
+
+
+def _headers() -> dict[str, str]:
+    """Build SEC EDGAR request headers with a real contact per SEC's fair-use policy.
+
+    Returns:
+        Header dict; ``User-Agent`` comes from ``SEC_USER_AGENT`` in ``.env``,
+        falling back to a placeholder that SEC will reject so the missing
+        config is obvious rather than silently mislabeled.
+    """
+    return {"User-Agent": os.getenv("SEC_USER_AGENT", _USER_AGENT_FALLBACK)}
 
 # Form types that count as "annual report" for text selection
 _ANNUAL_FORMS = {"10-K", "20-F", "40-F"}
@@ -60,7 +74,7 @@ def _get_cik_map() -> dict[str, str]:
     Returns:
         Dict mapping uppercase ticker to 10-digit zero-padded CIK string.
     """
-    resp = requests.get(_TICKERS_URL, headers=_HEADERS, timeout=15)
+    resp = requests.get(_TICKERS_URL, headers=_headers(), timeout=15)
     resp.raise_for_status()
     raw: dict[str, dict] = resp.json()
     return {
@@ -81,7 +95,7 @@ def fetch_submissions(cik: str) -> dict | None:
     url = _SUBMISSIONS_URL.format(cik=cik)
     try:
         time.sleep(_RATE_LIMIT_SEC)
-        resp = requests.get(url, headers=_HEADERS, timeout=15)
+        resp = requests.get(url, headers=_headers(), timeout=15)
         resp.raise_for_status()
         return resp.json()
     except Exception as exc:
@@ -231,7 +245,7 @@ def fetch_filing_text(url: str) -> str | None:
     """
     try:
         time.sleep(_RATE_LIMIT_SEC)
-        resp = requests.get(url, headers=_HEADERS, timeout=30)
+        resp = requests.get(url, headers=_headers(), timeout=30)
         resp.raise_for_status()
         content_type = resp.headers.get("content-type", "")
         if "pdf" in content_type.lower() or url.lower().endswith(".pdf"):
@@ -266,7 +280,7 @@ def fetch_exhibit_urls(cik: str, accession: str, primary_doc: str, max_exhibits:
     index_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/index.json"
     try:
         time.sleep(_RATE_LIMIT_SEC)
-        resp = requests.get(index_url, headers=_HEADERS, timeout=15)
+        resp = requests.get(index_url, headers=_headers(), timeout=15)
         resp.raise_for_status()
         items = resp.json().get("directory", {}).get("item", [])
     except Exception as exc:
@@ -566,7 +580,7 @@ def run_10k_sections(tickers_subset: list[str] | None = None) -> dict[str, list[
             try:
                 import time as _time
                 _time.sleep(_RATE_LIMIT_SEC)
-                _resp = __import__("requests").get(url, headers=_HEADERS, timeout=60)
+                _resp = __import__("requests").get(url, headers=_headers(), timeout=60)
                 _resp.raise_for_status()
                 text = _strip_html_sections(_resp.text)
             except Exception as _exc:

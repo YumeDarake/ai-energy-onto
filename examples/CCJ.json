@@ -1,0 +1,816 @@
+{
+  "ticker": "CCJ",
+  "source_file": "9 filings",
+  "triples": [
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Saskatchewan",
+      "object_type": "Location",
+      "evidence": "2121-11th Street West Saskatoon, Saskatchewan, Canada S7M 1J3",
+      "source_file": "6-K_0001193125-26-251389.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "2121-11th Street West Saskatoon, Saskatchewan, Canada S7M 1J3",
+      "source_file": "6-K_0001193125-26-251389.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Washington, DC",
+      "object_type": "Location",
+      "evidence": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549",
+      "source_file": "6-K_0001193125-26-251389.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Saskatchewan",
+      "object_type": "Location",
+      "evidence": "Our head office is in Saskatoon, Saskatchewan, Canada.",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "Our head office is in Saskatoon, Saskatchewan, Canada.",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Orano Canada Inc.",
+      "object_type": "Company",
+      "evidence": "Cameco (TSX: CCO; NYSE: CCJ) and Orano Canada Inc. (Orano) have reached agreement with TEPCO Resources Inc. (TEPCO) to acquire TEPCO’s 5% participating interest in the Cigar Lake Joint Venture.",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Utilities around the world",
+      "object_type": "Company",
+      "evidence": "Utilities around the world rely on Cameco to provide global nuclear fuel solutions for the generation of safe, reliable, carbon-free nuclear power.",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Nuclear energy generation",
+      "object_type": "Sector",
+      "evidence": "fueling global ambitions to expand nuclear energy generation",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Acquisition of TEPCO's interest in Cigar Lake",
+      "object_type": "Catalyst",
+      "evidence": "Cameco (TSX: CCO; NYSE: CCJ) and Orano Canada Inc. (Orano) have reached agreement with TEPCO Resources Inc. (TEPCO) to acquire TEPCO’s 5% participating interest in the Cigar Lake Joint Venture.",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Uranium supply and demand",
+      "object_type": "Sector",
+      "evidence": "unexpected changes in uranium supply, demand, long-term contracting and prices",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cigar Lake mine",
+      "subject_type": "Location",
+      "relation": "OPERATES_IN",
+      "object": "Saskatchewan",
+      "object_type": "Location",
+      "evidence": "Cigar Lake uranium mine in northern Saskatchewan",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Indigenous communities",
+      "object_type": "Company",
+      "evidence": "supportive neighbouring Indigenous communities, which provide vital workforce and supply chain support through our mutually beneficial partnerships",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Regulatory approvals",
+      "object_type": "Sector",
+      "evidence": "subject to certain regulatory approvals and other standard closing conditions",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Nuclear fuel cycle",
+      "object_type": "Technology",
+      "evidence": "significant investments across the nuclear fuel cycle",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Westinghouse Electric Company",
+      "object_type": "Company",
+      "evidence": "ownership interests in Westinghouse Electric Company",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Global Laser Enrichment",
+      "object_type": "Company",
+      "evidence": "ownership interests in ... Global Laser Enrichment",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Increasing ownership stake in Cigar Lake mine",
+      "object_type": "Catalyst",
+      "evidence": "Cameco Increases Ownership Stake in Cigar Lake Mine",
+      "source_file": "6-K_0001193125-26-251389_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Saskatoon",
+      "object_type": "Location",
+      "evidence": "2121-11th Street West Saskatoon, Saskatchewan, Canada S7M 1J3",
+      "source_file": "6-K_0001193125-26-279269.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Nuclear Supply Chain Loans",
+      "object_type": "Catalyst",
+      "evidence": "The expansion of nuclear power in the United States is expected to create significant opportunities for Westinghouse and Cameco, accelerating growth in Westinghouse’s energy systems segment during the procurement and subsequent construction phase.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Brookfield Renewable Partners",
+      "object_type": "Company",
+      "evidence": "Brookfield Renewable Partners (Brookfield) and Cameco acquired Westinghouse in November 2023.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Nuclear Power",
+      "object_type": "Sector",
+      "evidence": "The expansion of nuclear power in the United States is expected to create significant opportunities for Westinghouse and Cameco, accelerating growth in Westinghouse’s energy systems segment during the procurement and subsequent construction phase.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Westinghouse Electric Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "US Department of Energy",
+      "object_type": "Counterparty",
+      "evidence": "The DOE’s conditional commitment for a loan package of up to US$17.5 billion is expected to provide the majority of the financing for Westinghouse Electric Company (Westinghouse) to purchase the long-lead time items for up to 10 AP1000 nuclear reactors in the United States.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "US Department of Energy",
+      "subject_type": "Counterparty",
+      "relation": "HAS_CATALYST",
+      "object": "Conditional Commitment for Loan Package",
+      "object_type": "Catalyst",
+      "evidence": "The US Department of Energy’s (DOE) Office of Energy Dominance Financing (EDF) regarding its conditional commitment for the American Nuclear Supply Chain Loans to reenergize the large-scale nuclear reactor supply chain, drive down costs and accelerate the deployment of AP1000 reactors in the US and globally.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "AP1000",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "US Government Initiatives",
+      "object_type": "Catalyst",
+      "evidence": "When combined with the May 23, 2025 Executive Orders and other US government initiatives, we believe the right incentives are being created to advance the rapid deployment of AP1000 reactors in the US.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Corporation",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "United States",
+      "object_type": "Location",
+      "evidence": "The expansion of nuclear power in the United States is expected to create significant opportunities for Westinghouse and Cameco, accelerating growth in Westinghouse’s energy systems segment during the procurement and subsequent construction phase.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Westinghouse Electric Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "United States",
+      "object_type": "Location",
+      "evidence": "The DOE’s conditional commitment for a loan package of up to US$17.5 billion is expected to provide the majority of the financing for Westinghouse Electric Company (Westinghouse) to purchase the long-lead time items for up to 10 AP1000 nuclear reactors in the United States.",
+      "source_file": "6-K_0001193125-26-279269_ex1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "nuclear fuel cycle",
+      "object_type": "Technology",
+      "evidence": "significant investments across the nuclear fuel cycle, including ownership interests in Westinghouse Electric Company and Global Laser Enrichment.",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Westinghouse Electric Company",
+      "object_type": "Company",
+      "evidence": "significant investments across the nuclear fuel cycle, including ownership interests in Westinghouse Electric Company and Global Laser Enrichment.",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Global Laser Enrichment",
+      "object_type": "Company",
+      "evidence": "significant investments across the nuclear fuel cycle, including ownership interests in Westinghouse Electric Company and Global Laser Enrichment.",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Utilities",
+      "object_type": "Sector",
+      "evidence": "Utilities around the world rely on Cameco to provide global nuclear fuel solutions for the generation of safe, reliable, carbon-free nuclear power.",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear power",
+      "object_type": "Sector",
+      "evidence": "Utilities around the world rely on Cameco to provide global nuclear fuel solutions for the generation of safe, reliable, carbon-free nuclear power.",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "2025 Sustainability Report",
+      "object_type": "Catalyst",
+      "evidence": "Cameco Releases 2025 Sustainability Report",
+      "source_file": "6-K_0001193125-26-284176_ex1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "country:CA 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Uranium",
+      "object_type": "Sector",
+      "evidence": "ccj:UraniumMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Inc.",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Nuclear Technology",
+      "object_type": "Technology",
+      "evidence": "ccj:UraniumMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Fuel Manufacturing Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "ccj:CamecoFuelManufacturingIncMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Marketing Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "ccj:CamecoMarketingIncMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Power Resources Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Cameco Inc.",
+      "object_type": "Company",
+      "evidence": "ccj:PowerResourcesIncMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Crow Butte Resources Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Cameco Inc.",
+      "object_type": "Company",
+      "evidence": "ccj:CrowButteResourcesIncMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Australia Pty Ltd",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Australia",
+      "object_type": "Location",
+      "evidence": "ccj:CamecoAustraliaPtyLtdMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Europe Ltd",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Europe",
+      "object_type": "Location",
+      "evidence": "ccj:CamecoEuropeLtdMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "North America",
+      "object_type": "Location",
+      "evidence": "srt:NorthAmericaMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Europe",
+      "object_type": "Location",
+      "evidence": "srt:EuropeMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Asia Pacific",
+      "object_type": "Location",
+      "evidence": "srt:AsiaPacificMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Kazakhstan",
+      "object_type": "Location",
+      "evidence": "country:KZ",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Germany",
+      "object_type": "Location",
+      "evidence": "country:DE",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Uranium",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Fixed price contracts",
+      "object_type": "Technology",
+      "evidence": "ifrs-full:FixedpriceContractsMember ccj:UraniumMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Fuel Services",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Fixed price contracts",
+      "object_type": "Technology",
+      "evidence": "ifrs-full:FixedpriceContractsMember ccj:FuelServicesMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Other Segment",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Fixed price contracts",
+      "object_type": "Technology",
+      "evidence": "ifrs-full:FixedpriceContractsMember ccj:OtherSegmentMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Uranium",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Market price contracts",
+      "object_type": "Technology",
+      "evidence": "ccj:MarketpricecontractsmemberMember ccj:UraniumMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Fuel Services",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Market price contracts",
+      "object_type": "Technology",
+      "evidence": "ccj:MarketpricecontractsmemberMember ccj:FuelServicesMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Other Segment",
+      "subject_type": "Sector",
+      "relation": "BENEFITS_FROM",
+      "object": "Market price contracts",
+      "object_type": "Technology",
+      "evidence": "ccj:MarketpricecontractsmemberMember ccj:OtherSegmentMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Major Customer",
+      "object_type": "Counterparty",
+      "evidence": "ccj:MajorCustomerOfCamecoAllSegmentsMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Inkai LLP",
+      "object_type": "Counterparty",
+      "evidence": "ccj:JointVentureInkaiLlpMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Credit Risk",
+      "object_type": "Catalyst",
+      "evidence": "ifrs-full:CreditRiskMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Currency Risk",
+      "object_type": "Catalyst",
+      "evidence": "ifrs-full:CurrencyRiskMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Energy Sector",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:ExplorationAndEvaluationAssetsMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Manufacturing",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:MachineryMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Land and Buildings",
+      "object_type": "Technology",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:LandAndBuildingsMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Fixtures and Fittings",
+      "object_type": "Technology",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:FixturesAndFittingsMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Energy Market",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:ExplorationAndEvaluationAssetsMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Construction Industry",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:GrossCarryingAmountMember ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Inc",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Canada",
+      "object_type": "Location",
+      "evidence": "country:CA 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco Inc",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Saskatchewan",
+      "object_type": "Location",
+      "evidence": "ccj:McarthurRiverMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Inc",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Key Lake",
+      "object_type": "Location",
+      "evidence": "ccj:KeyLakeMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Inc",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Cigar Lake",
+      "object_type": "Location",
+      "evidence": "ccj:CigarLakeMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco Inc",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Uranium",
+      "object_type": "Sector",
+      "evidence": "ccj:UraniumMember 2025-01-01 2025-12-31",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Joint Venture Inkai LLP",
+      "object_type": "Counterparty",
+      "evidence": "ccj:JointVentureInkaiLlpMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Uranium",
+      "object_type": "Technology",
+      "evidence": "ccj:UraniumMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Fuel Services",
+      "object_type": "Technology",
+      "evidence": "ccj:FuelServicesMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cameco",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Major Customers",
+      "object_type": "Counterparty",
+      "evidence": "ccj:MajorCustomerOfCamecoAllSegmentsMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "0001009001",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "0001009001",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Manufacturing",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:MachineryMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "0001009001",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Real Estate",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:LandAndBuildingsMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "0001009001",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Exploration and Evaluation",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:ExplorationAndEvaluationAssetsMember",
+      "source_file": "40-F_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Buildings",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Machinery",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "Land and Buildings",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:MachineryMember ifrs-full:LandAndBuildingsMember",
+      "source_file": "40-F_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Fixtures and Fittings",
+      "subject_type": "Technology",
+      "relation": "SUPPLIES_TO",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:FixturesAndFittingsMember ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Exploration and Evaluation Assets",
+      "subject_type": "Sector",
+      "relation": "EXPOSED_TO",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:ExplorationAndEvaluationAssetsMember ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Land and Buildings",
+      "subject_type": "Sector",
+      "relation": "OPERATES_IN",
+      "object": "Construction",
+      "object_type": "Sector",
+      "evidence": "ifrs-full:LandAndBuildingsMember ifrs-full:ConstructionInProgressMember",
+      "source_file": "40-F_Item7.txt",
+      "confidence": 0.5
+    }
+  ]
+}

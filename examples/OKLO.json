@@ -1,0 +1,3356 @@
+{
+  "ticker": "OKLO",
+  "source_file": "6 filings",
+  "triples": [
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Delaware",
+      "object_type": "Location",
+      "evidence": "Oklo Inc. (...) Delaware (State or Other Jurisdiction of Incorporation)",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Santa Clara, CA",
+      "object_type": "Location",
+      "evidence": "3190 Coronado Dr. Santa Clara , CA 95054 (Address of Principal Executive Offices)",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "New York Stock Exchange",
+      "object_type": "Location",
+      "evidence": "Class A Common Stock (...) New York Stock Exchange",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Entry into an equity distribution agreement",
+      "object_type": "Catalyst",
+      "evidence": "On May 13, 2026, Oklo Inc. (the “Company”) entered into an equity distribution agreement (the “Sales Agreement”)",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Goldman Sachs & Co. LLC",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "BofA Securities, Inc.",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Citigroup Global Markets Inc.",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "J.P. Morgan Securities LLC",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Morgan Stanley & Co. LLC",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Barclays Capital Inc.",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Cantor Fitzgerald & Co.",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Guggenheim Securities, LLC",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Canaccord Genuity LLC",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "William Blair & Company, L.L.C.",
+      "object_type": "Counterparty",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) with Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Equity distribution agreement",
+      "object_type": "Catalyst",
+      "evidence": "Oklo Inc. (...) entered into an equity distribution agreement (...) under which the Company may offer and sell (...) shares (...) with aggregate gross sales proceeds of up to $1,000,000,000",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Goldman Sachs & Co. LLC",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "BofA Securities, Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Citigroup Global Markets Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "J.P. Morgan Securities LLC",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Morgan Stanley & Co. LLC",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Barclays Capital Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Cantor Fitzgerald & Co.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Guggenheim Securities, LLC",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Canaccord Genuity LLC",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "William Blair & Company, L.L.C.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "...Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., J.P. Morgan Securities LLC, Morgan Stanley & Co. LLC, Barclays Capital Inc., Cantor Fitzgerald & Co., Guggenheim Securities, LLC, Canaccord Genuity LLC and William Blair & Company, L.L.C. will act as the agents...",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Over-the-counter market",
+      "object_type": "Location",
+      "evidence": "Sales (...) may be made (...) in the over-the-counter market",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Goldman Sachs & Co. LLC",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "BofA Securities, Inc.",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Citigroup Global Markets Inc.",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "J.P. Morgan Securities LLC",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Morgan Stanley & Co. LLC",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Barclays Capital Inc.",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Cantor Fitzgerald & Co.",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Guggenheim Securities, LLC",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Canaccord Genuity LLC",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "William Blair & Company, L.L.C.",
+      "object_type": "Company",
+      "evidence": "The Company will pay the Sales Agents a commission of up to 1.5% of the gross sales price per share of Common Stock sold through such Sales Agents under the Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "SEC approval of Shelf Registration Statement",
+      "object_type": "Catalyst",
+      "evidence": "The Company’s shelf registration statement on Form S-3 (...) was declared effective by the Securities and Exchange Commission (the “SEC”) on December 4, 2025",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Securities and Exchange Commission",
+      "object_type": "Counterparty",
+      "evidence": "The Company intends to file a prospectus supplement, dated May 13, 2026, with the SEC",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Orrick, Herrington & Sutcliffe LLP",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo Inc.",
+      "object_type": "Company",
+      "evidence": "A copy of the legal opinion of Orrick, Herrington & Sutcliffe LLP, relating to the validity of the shares of Common Stock (...) is filed with this Current Report on Form 8-K",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Termination of prior equity distribution agreement",
+      "object_type": "Catalyst",
+      "evidence": "On May 13, 2026, the Company delivered written notice of its intention to terminate the Equity Distribution Agreement, dated as of December 4, 2025",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "TD Securities (USA) LLC",
+      "object_type": "Counterparty",
+      "evidence": "the Company delivered written notice of its intention to terminate the Equity Distribution Agreement (...) by and among the Company and each of Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., Morgan Stanley & Co. LLC, Barclays Capital Inc., TD Securities (USA) LLC, Guggenheim Securities, LLC, B. Riley Securities, Inc. and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "B. Riley Securities, Inc.",
+      "object_type": "Counterparty",
+      "evidence": "the Company delivered written notice of its intention to terminate the Equity Distribution Agreement (...) by and among the Company and each of Goldman Sachs & Co. LLC, BofA Securities, Inc., Citigroup Global Markets Inc., Morgan Stanley & Co. LLC, Barclays Capital Inc., TD Securities (USA) LLC, Guggenheim Securities, LLC, B. Riley Securities, Inc. and William Blair & Company, L.L.C.",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Sale of Common Stock under Prior Sales Agreement",
+      "object_type": "Catalyst",
+      "evidence": "The Company sold 15,774,224 shares of its Common Stock for gross proceeds of approximately $1,499,867,429 pursuant to the Prior Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Prior Sales Agreement",
+      "object_type": "Catalyst",
+      "evidence": "The Company sold 15,774,224 shares of its Common Stock for gross proceeds of approximately $1,499,867,429 pursuant to the Prior Sales Agreement",
+      "source_file": "8-K_0001104659-26-060385.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Santa Clara",
+      "object_type": "Location",
+      "evidence": "3190 Coronado Dr. Santa Clara , CA 95054 (Address of principal executive offices)",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "CA",
+      "object_type": "Location",
+      "evidence": "3190 Coronado Dr. Santa Clara , CA 95054 (Address of principal executive offices)",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Listing on New York Stock Exchange",
+      "object_type": "Catalyst",
+      "evidence": "Class A Common Stock, par value $0.0001 per share OKLO New York Stock Exchange",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Appointment of David Christian as director",
+      "object_type": "Catalyst",
+      "evidence": "On April 10, 2026, the Board of Directors (...) of Oklo Inc. (...) appointed David Christian (...) to serve as directors.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Appointment of Derek Kan as director",
+      "object_type": "Catalyst",
+      "evidence": "On April 10, 2026, the Board of Directors (...) of Oklo Inc. (...) appointed (...) Derek Kan (...) to serve as directors.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Appointment of David Park as director",
+      "object_type": "Catalyst",
+      "evidence": "On April 10, 2026, the Board of Directors (...) of Oklo Inc. (...) appointed (...) David Park (...) to serve as directors.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Appointment of Dr. Mark Peters as director",
+      "object_type": "Catalyst",
+      "evidence": "On April 10, 2026, the Board of Directors (...) of Oklo Inc. (...) appointed (...) Dr. Mark Peters to serve as directors.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "New York Stock Exchange",
+      "object_type": "Counterparty",
+      "evidence": "The Board has determined that each of Messrs. Christian, Kan, Park, and Peters qualifies as an independent director under the New York Stock Exchange listing standards.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Appointment of Michael Thompson as Lead Independent Director",
+      "object_type": "Catalyst",
+      "evidence": "On April 10, 2026, the Board appointed Michael Thompson as its Lead Independent Director, effective immediately.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo Inc.",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Transition of Patrick J. Schweiger to senior technical advisor role",
+      "object_type": "Catalyst",
+      "evidence": "On April 8, 2026, the Company and Patrick J. Schweiger, the Company’s Chief Technology Officer, reached mutual agreement to transition Mr. Schweiger from Chief Technology Officer to a non-executive role as a senior technical advisor.",
+      "source_file": "8-K_0001849056-26-000006.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "selected by the DOE for three RPP projects",
+      "object_type": "Catalyst",
+      "evidence": "on August 13, 2025, Oklo and Atomic Alchemy were selected by the DOE for three of the eleven projects awarded under the newly established RPP.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Atomic Alchemy",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "selected by the DOE for RPP projects",
+      "object_type": "Catalyst",
+      "evidence": "on August 13, 2025, Oklo and Atomic Alchemy were selected by the DOE for three of the eleven projects awarded under the newly established RPP.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Aurora–INL powerhouse approved to proceed under DOE purview",
+      "object_type": "Catalyst",
+      "evidence": "the Aurora–INL powerhouse was approved to proceed under DOE purview",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "DOE authorization pathway",
+      "object_type": "Catalyst",
+      "evidence": "granting access to the DOE authorization pathway",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora–INL powerhouse",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "DOE authorization pathway (streamlined federal review)",
+      "object_type": "Catalyst",
+      "evidence": "This designation supports deployment of the Aurora–INL powerhouse by streamlining federal review",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora powerhouse design",
+      "subject_type": "Technology",
+      "relation": "HAS_CATALYST",
+      "object": "demonstration platform (for future NRC licensing)",
+      "object_type": "Catalyst",
+      "evidence": "providing a platform for demonstration of the Aurora powerhouse design to support future NRC licensing.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "NRC acceptance of PDC topical report",
+      "object_type": "Catalyst",
+      "evidence": "In August 2025, the NRC accepted for review our PDC topical report",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "the NRC accepted for review our PDC topical report",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "PDC topical report",
+      "subject_type": "Catalyst",
+      "relation": "HAS_CATALYST",
+      "object": "establishes regulatory framework for future reactor licensing",
+      "object_type": "Catalyst",
+      "evidence": "which establishes a regulatory framework that defines the fundamental safety, reliability, and performance requirements to guide future reactor licensing and design activities.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "expedited NRC review schedule for PDC topical report",
+      "object_type": "Catalyst",
+      "evidence": "The NRC accepted our PDC topical report under an accelerated timeline and proposed an expedited review schedule of the report.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "small-scale powerhouses design and operation",
+      "object_type": "Technology",
+      "evidence": "plan to focus on small-scale powerhouses (15 MWe, 75 Mwe, and potentially 100 MWe and higher designs).",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "inherently safe, simple design (of powerhouses)",
+      "object_type": "Technology",
+      "evidence": "holistically implement the benefits of an inherently safe, simple design.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "nuclear power industry",
+      "object_type": "Sector",
+      "evidence": "historical model used in the nuclear power industry",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "costs of building, owning, and operating powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "this model exposes us directly to the costs of building, owning, and operating our powerhouses.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "fuel costs",
+      "object_type": "Catalyst",
+      "evidence": "Our cost projections and timelines are heavily dependent upon fuel",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "raw materials costs (e.g., steel)",
+      "object_type": "Catalyst",
+      "evidence": "cost projections and timelines are heavily dependent upon... raw materials (such as steel)",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "equipment costs",
+      "object_type": "Catalyst",
+      "evidence": "cost projections and timelines are heavily dependent upon... equipment",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "technical and construction service provider costs",
+      "object_type": "Catalyst",
+      "evidence": "cost projections and timelines are heavily dependent upon... technical and construction service providers",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "global supply chain disruptions",
+      "object_type": "Catalyst",
+      "evidence": "The global supply chain on which we will rely... has been significantly impacted in recent years by inflation, instability in the banking sector, war and other hostilities, and other economic uncertainties, resulting in potential significant delays and cost fluctuations.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "HALEU supply chain issues",
+      "object_type": "Catalyst",
+      "evidence": "The global supply chain on which we will rely (including for HALEU)",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "inflation",
+      "object_type": "Catalyst",
+      "evidence": "impacted in recent years by inflation",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "instability in the banking sector",
+      "object_type": "Catalyst",
+      "evidence": "impacted in recent years by... instability in the banking sector",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "war and other hostilities",
+      "object_type": "Catalyst",
+      "evidence": "impacted in recent years by... war and other hostilities",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "economic uncertainties",
+      "object_type": "Catalyst",
+      "evidence": "impacted in recent years by... other economic uncertainties",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "first-of-a-kind capital project delivery risk",
+      "object_type": "Catalyst",
+      "evidence": "initial assets in operation will represent the first deployment of our Aurora design and, as such, will be subject to risk around both cost and time to associated with first-of-a-kind capital project delivery.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora design",
+      "subject_type": "Technology",
+      "relation": "HAS_CATALYST",
+      "object": "initial deployment of Aurora design",
+      "object_type": "Catalyst",
+      "evidence": "first deployment of our Aurora design",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "additional, unique costs for first powerhouse at INL",
+      "object_type": "Catalyst",
+      "evidence": "we expect the construction of our first powerhouse at INL to include additional, unique costs",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "INL",
+      "object_type": "Location",
+      "evidence": "construction of our first powerhouse at INL",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "enhanced fuel and core testing capabilities",
+      "object_type": "Technology",
+      "evidence": "design decisions to include enhanced fuel and core testing capabilities",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "future cost reductions for powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "We expect future powerhouses to benefit from substantial cost reductions",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "DOE",
+      "object_type": "Counterparty",
+      "evidence": "Progressing regulatory approval for powerhouse deployments with both the DOE and the NRC.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "licensing of commercial fuel fabrication",
+      "object_type": "Catalyst",
+      "evidence": "Progressing regulatory pre-application related activities with the NRC for licensing of commercial fuel fabrication.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "fuel recycling activities",
+      "object_type": "Technology",
+      "evidence": "Continuing work and regulatory activities related to fuel recycling",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Oklo fuel recycling facility design",
+      "object_type": "Technology",
+      "evidence": "focused on facility and process design for the Oklo fuel recycling facility.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "INL",
+      "object_type": "Counterparty",
+      "evidence": "Working with INL on fuel manufacturing",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "fuel manufacturing activities",
+      "object_type": "Technology",
+      "evidence": "Working with INL on fuel manufacturing",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "advancing fuel enrichment partnerships",
+      "object_type": "Catalyst",
+      "evidence": "Advancing partnerships related to fuel enrichment",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "advancing fuel fabrication partnerships",
+      "object_type": "Catalyst",
+      "evidence": "Advancing partnerships related to... fuel fabrication",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "expanding fuel sourcing supply chain",
+      "object_type": "Catalyst",
+      "evidence": "expand our fuel sourcing supply chain",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "advancing DOE authorization for Aurora Fuel Fabrication Facility",
+      "object_type": "Catalyst",
+      "evidence": "Advancing DOE authorization and related design activities for the Aurora Fuel Fabrication Facility at INL",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora Fuel Fabrication Facility",
+      "subject_type": "Technology",
+      "relation": "OPERATES_IN",
+      "object": "INL",
+      "object_type": "Location",
+      "evidence": "Aurora Fuel Fabrication Facility at INL",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora Fuel Fabrication Facility",
+      "subject_type": "Technology",
+      "relation": "SUPPLIES_TO",
+      "object": "Aurora-INL powerhouse",
+      "object_type": "Technology",
+      "evidence": "intended to fabricate fuel for Oklo’s first commercial-scale Aurora powerhouse, the Aurora-INL.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Aurora-INL powerhouse (first commercial-scale)",
+      "object_type": "Technology",
+      "evidence": "Oklo’s first commercial-scale Aurora powerhouse, the Aurora-INL.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Advanced Fuel Center plans",
+      "object_type": "Technology",
+      "evidence": "Advancing plans for our Advanced Fuel Center in Oak Ridge, Tennessee",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Advanced Fuel Center",
+      "subject_type": "Technology",
+      "relation": "OPERATES_IN",
+      "object": "Oak Ridge, Tennessee",
+      "object_type": "Location",
+      "evidence": "Advanced Fuel Center in Oak Ridge, Tennessee",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Advanced Fuel Center",
+      "subject_type": "Technology",
+      "relation": "HAS_CATALYST",
+      "object": "proposed fuel recycling facility",
+      "object_type": "Technology",
+      "evidence": "beginning with a proposed fuel recycling facility",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "fuel recycling and fabrication capabilities development",
+      "object_type": "Technology",
+      "evidence": "to support fuel recycling and fabrication capabilities.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "evaluating alternative U.S. government fuel materials (e.g., plutonium)",
+      "object_type": "Technology",
+      "evidence": "Evaluating the potential use of alternative U.S. government fuel materials, including plutonium for use in advanced reactor applications",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "domestic fuel supply chain development",
+      "object_type": "Catalyst",
+      "evidence": "domestic fuel supply chain development.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "steam turbine generator sourcing",
+      "object_type": "Catalyst",
+      "evidence": "Executing on key non-fuel elements of our supply chain, including steam turbine generator sourcing",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "steel sourcing",
+      "object_type": "Catalyst",
+      "evidence": "steel, and other construction inputs.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "progressing engineering procurement and construction activities",
+      "object_type": "Catalyst",
+      "evidence": "Progressing engineering procurement and construction activities in support of the construction of Aurora powerhouses.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "construction of Aurora powerhouses",
+      "object_type": "Technology",
+      "evidence": "construction of Aurora powerhouses.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Kiewit Nuclear Solutions Co.",
+      "object_type": "Counterparty",
+      "evidence": "Working with Kiewit Nuclear Solutions Co. (\"Kiewit\"), who was selected as the lead constructor for our first Aurora powerhouse in Idaho",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Kiewit Nuclear Solutions Co.",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo",
+      "object_type": "Company",
+      "evidence": "Kiewit Nuclear Solutions Co. (\"Kiewit\"), who was selected as the lead constructor for our first Aurora powerhouse in Idaho",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "selection of Kiewit as lead constructor for first Aurora powerhouse",
+      "object_type": "Catalyst",
+      "evidence": "Kiewit Nuclear Solutions Co. (\"Kiewit\"), who was selected as the lead constructor for our first Aurora powerhouse in Idaho",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Aurora powerhouse",
+      "subject_type": "Technology",
+      "relation": "OPERATES_IN",
+      "object": "Idaho",
+      "object_type": "Location",
+      "evidence": "our first Aurora powerhouse in Idaho",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "Pike County, Ohio",
+      "object_type": "Location",
+      "evidence": "site preparation for announced facilities at... Pike County, Ohio",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "site preparation for announced facilities",
+      "object_type": "Catalyst",
+      "evidence": "Continuing and initiating site preparation for announced facilities at INL, and Pike County, Ohio",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Meta Platforms, Inc.",
+      "object_type": "Counterparty",
+      "evidence": "potentially including prospective customers such as Meta Platforms, Inc.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Equinix",
+      "object_type": "Counterparty",
+      "evidence": "potentially including prospective customers such as... Equinix",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Diamondback Energy",
+      "object_type": "Counterparty",
+      "evidence": "potentially including prospective customers such as... Diamondback Energy",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Prometheus Hyperscale",
+      "object_type": "Counterparty",
+      "evidence": "potentially including prospective customers such as... Prometheus Hyperscale",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Switch",
+      "object_type": "Counterparty",
+      "evidence": "potentially including prospective customers such as... Switch",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Executive Orders supporting advanced nuclear energy deployment",
+      "object_type": "Catalyst",
+      "evidence": "Exploring activities related to, or in support of, various Executive Orders that look to accelerate the deployment of domestic, advanced nuclear energy.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "advanced nuclear energy",
+      "object_type": "Sector",
+      "evidence": "accelerate the deployment of domestic, advanced nuclear energy.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "negotiating and executing partnership agreements with potential customers",
+      "object_type": "Catalyst",
+      "evidence": "Negotiating and executing additional letters of intent, memoranda of understanding, and master partnership agreements and converting such preliminary agreements into purchase power agreements with multiple potential customers.",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "negotiating binding power purchases agreements",
+      "object_type": "Catalyst",
+      "evidence": "Negotiating term sheets and binding power purchases agreements with customers",
+      "source_file": "10-K_Item1.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "binding power purchase agreement",
+      "object_type": "Catalyst",
+      "evidence": "We have not yet constructed any powerhouses or entered into any binding power purchase agreement with any customer to operate a plant or deliver electricity or heat",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Acquisitions",
+      "object_type": "Catalyst",
+      "evidence": "Acquisitions, divestitures, or joint ventures involve unknown risks and could result in operating difficulties",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "divestitures",
+      "object_type": "Catalyst",
+      "evidence": "Acquisitions, divestitures, or joint ventures involve unknown risks and could result in operating difficulties",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "joint ventures",
+      "object_type": "Catalyst",
+      "evidence": "Acquisitions, divestitures, or joint ventures involve unknown risks and could result in operating difficulties",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "HALEU or plutonium-based fuels",
+      "object_type": "Technology",
+      "evidence": "Our powerhouses, like many advanced fission reactors, are expected to rely at least in part on HALEU or plutonium-based fuels",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "recycled used nuclear fuel",
+      "object_type": "Technology",
+      "evidence": "Our powerhouses, like many advanced fission reactors, are expected to rely at least in part on HALEU or plutonium-based fuels, either partially or for a period of time until recycled used nuclear fuel is available.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Building new fuel fabrication facilities",
+      "object_type": "Catalyst",
+      "evidence": "Building new fuel fabrication facilities (including plutonium-based fuel fabrication facilities) and new fuel recycling facilities is challenging",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Building new fuel recycling facilities",
+      "object_type": "Catalyst",
+      "evidence": "Building new fuel fabrication facilities (including plutonium-based fuel fabrication facilities) and new fuel recycling facilities is challenging",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "limited number of suppliers",
+      "object_type": "Counterparty",
+      "evidence": "We rely on a limited number of suppliers for certain materials and supplied components",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "agreements with suppliers",
+      "object_type": "Catalyst",
+      "evidence": "Our business operations rely heavily on securing agreements with suppliers for essential materials and components",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "agreements with potential new customers",
+      "object_type": "Catalyst",
+      "evidence": "Our ability to enter into agreements with potential new customers to provide power may be limited",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "non-binding agreements",
+      "object_type": "Catalyst",
+      "evidence": "Customers and other third parties may rescind or back out of non‑binding agreements",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Power purchase agreements",
+      "object_type": "Catalyst",
+      "evidence": "Power purchase agreements are a key component of our anticipated business model for sales of power",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "metal-fueled fast reactors",
+      "object_type": "Technology",
+      "evidence": "comparing our metal‑fueled fast reactors to that of the existing fleet of large light water reactors, which creates risks in cost and timeline estimates.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "limited commercial operating experience",
+      "object_type": "Catalyst",
+      "evidence": "There is limited commercial operating experience for the facilities of the type, configuration, and scale we plan to employ",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "Competition",
+      "object_type": "Sector",
+      "evidence": "Competition from existing or new competitors or technologies domestically and internationally could cause us to experience downward pressure on prices",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "recycling",
+      "object_type": "Sector",
+      "evidence": "Our investment in recycling may not provide the return we expect.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "market for recycled nuclear fuel",
+      "subject_type": "Sector",
+      "relation": "OPERATES_IN",
+      "object": "U.S.",
+      "object_type": "Location",
+      "evidence": "The market for recycled nuclear fuel in the U.S. may never be established or may be smaller or grow more slowly than expected.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "development of powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "Our business plan primarily involves the concurrent development of two configurations of our powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear energy",
+      "object_type": "Sector",
+      "evidence": "negative public and political perceptions of us, or more generally, of nuclear energy and radioactive materials could materially and adversely affect us",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "radioactive materials",
+      "object_type": "Technology",
+      "evidence": "negative public and political perceptions of us, or more generally, of nuclear energy and radioactive materials could materially and adversely affect us",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "artificial intelligence",
+      "object_type": "Technology",
+      "evidence": "Our use of technologies and systems that employ artificial intelligence or large language models",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "large language models",
+      "object_type": "Technology",
+      "evidence": "Our use of technologies and systems that employ artificial intelligence or large language models",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "artificial intelligence",
+      "object_type": "Technology",
+      "evidence": "Our use of technologies and systems that employ artificial intelligence or large language models, given the dynamic state of such technologies, may cause inadvertent or unexpected impacts",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "large language models",
+      "object_type": "Technology",
+      "evidence": "Our use of technologies and systems that employ artificial intelligence or large language models, given the dynamic state of such technologies, may cause inadvertent or unexpected impacts",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Building new powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "Building new powerhouses, fuel fabrication facilities, fuel recycling facilities, and radioisotope production facilities is challenging",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Building new radioisotope production facilities",
+      "object_type": "Catalyst",
+      "evidence": "Building new powerhouses, fuel fabrication facilities, fuel recycling facilities, and radioisotope production facilities is challenging",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "governmental entities",
+      "object_type": "Counterparty",
+      "evidence": "The nature of our business requires us to interact with various governmental entities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "U.S. government",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses, fuel fabrication facilities (including plutonium-based fuel fabrication facilities), fuel recycling facilities, and radioisotope production facilities will be highly regulated by the U.S. government",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "DOE",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "foreign governments",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses ... will be highly regulated by the U.S. government ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "state governments",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses ... will be highly regulated by the U.S. government ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our powerhouses",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "local governments",
+      "object_type": "Counterparty",
+      "evidence": "Our powerhouses ... will be highly regulated by the U.S. government ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "U.S. government",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... will be highly regulated by the U.S. government",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "DOE",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "foreign governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "state governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel fabrication facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "local governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel fabrication facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "U.S. government",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... will be highly regulated by the U.S. government",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "DOE",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "foreign governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "state governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "fuel recycling facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "local governments",
+      "object_type": "Counterparty",
+      "evidence": "fuel recycling facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "U.S. government",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities will be highly regulated by the U.S. government",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "DOE",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities will be highly regulated by the U.S. government, including the NRC and DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "foreign governments",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "state governments",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "radioisotope production facilities",
+      "subject_type": "Technology",
+      "relation": "EXPOSED_TO",
+      "object": "local governments",
+      "object_type": "Counterparty",
+      "evidence": "radioisotope production facilities ... as well as foreign, state, and local governments.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "approval or licensing",
+      "object_type": "Catalyst",
+      "evidence": "We have not received any approval or licensing to date, nor have we submitted our updated custom combined license application (“COLA”) to the NRC, and approval or licensing of these designs or facilities, and the timing of such approval or licensing, if any, is not guaranteed.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "NRC",
+      "object_type": "Counterparty",
+      "evidence": "nor have we submitted our updated custom combined license application (“COLA”) to the NRC",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "international expansion",
+      "object_type": "Catalyst",
+      "evidence": "Our potential international expansion will subject us to additional U.S. and foreign regulations.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "trade policies",
+      "object_type": "Sector",
+      "evidence": "Changes to trade policies, including higher tariffs, restrictions, and other economic disincentives to trade, may lead to operational delays",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "future funding",
+      "object_type": "Catalyst",
+      "evidence": "We will require additional future funding to support our operations and implementation of our growth plans.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "binding agreements with potential customers",
+      "object_type": "Catalyst",
+      "evidence": "Our business plan to construct and operate our powerhouses is subject to reaching binding agreements with potential customers for electricity or heat delivered by our powerhouses.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "electricity or heat delivery",
+      "object_type": "Sector",
+      "evidence": "Our business plan to construct and operate our powerhouses is subject to reaching binding agreements with potential customers for electricity or heat delivered by our powerhouses.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "potential near-term customer",
+      "object_type": "Counterparty",
+      "evidence": "If no potential near‑term customer enters into binding power purchase agreements with us, our planned construction and operation of our powerhouses could be significantly delayed.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "contingent, non-binding agreements",
+      "object_type": "Catalyst",
+      "evidence": "We have entered into contingent, non‑binding agreements related to the purchase of power with potential customers",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "potential customers",
+      "object_type": "Counterparty",
+      "evidence": "We have entered into contingent, non‑binding agreements related to the purchase of power with potential customers",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Our Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Eielson Air Force Base",
+      "object_type": "Counterparty",
+      "evidence": "we have been tentatively selected to provide electricity and heat to Eielson Air Force Base",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Eielson Air Force Base",
+      "subject_type": "Counterparty",
+      "relation": "OPERATES_IN",
+      "object": "Fairbanks, Alaska",
+      "object_type": "Location",
+      "evidence": "Eielson Air Force Base, outside of Fairbanks, Alaska",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Fairbanks, Alaska",
+      "subject_type": "Location",
+      "relation": "OPERATES_IN",
+      "object": "Alaska",
+      "object_type": "Location",
+      "evidence": "Fairbanks, Alaska",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "requirements set forth by the U.S. Air Force",
+      "object_type": "Catalyst",
+      "evidence": "finalized and is subject to our completion of various requirements set forth by the U.S. Air Force.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "evolving industry",
+      "object_type": "Sector",
+      "evidence": "ongoing changes in our new and evolving industry",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "potential development of technologies",
+      "object_type": "Technology",
+      "evidence": "potential development of technologies that may prove more efficient or effective for our intended use cases",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "rapidly evolving industry",
+      "object_type": "Sector",
+      "evidence": "We have a limited commercial operating history in a rapidly evolving industry.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "electricity market",
+      "object_type": "Sector",
+      "evidence": "The markets for electricity and heat generated by nuclear power plants... may not continue to develop in a manner that we expect",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "heat market",
+      "object_type": "Sector",
+      "evidence": "The markets for electricity and heat generated by nuclear power plants... may not continue to develop in a manner that we expect",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear reactor design sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear reactor design ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear reactor production sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear reactor production ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear fuel design sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear fuel design ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear fuel supply sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear fuel supply ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "used nuclear fuel recycling sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... used nuclear fuel recycling ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear fuel fabrication sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear fuel fabrication ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "nuclear waste management sector",
+      "object_type": "Sector",
+      "evidence": "The markets for ... nuclear waste management ... may not continue to develop",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "supply chain complexities",
+      "object_type": "Catalyst",
+      "evidence": "as a result of a range of supply chain, geopolitical, macroeconomic, and design complexities, delays, changed circumstances, or changed market conditions",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "geopolitical complexities",
+      "object_type": "Catalyst",
+      "evidence": "as a result of a range of supply chain, geopolitical, macroeconomic, and design complexities, delays, changed circumstances, or changed market conditions",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "macroeconomic complexities",
+      "object_type": "Catalyst",
+      "evidence": "as a result of a range of supply chain, geopolitical, macroeconomic, and design complexities, delays, changed circumstances, or changed market conditions",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "design complexities",
+      "object_type": "Catalyst",
+      "evidence": "as a result of a range of supply chain, geopolitical, macroeconomic, and design complexities, delays, changed circumstances, or changed market conditions",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "commercial nuclear power plants sector",
+      "object_type": "Sector",
+      "evidence": "We have limited experience in operating a company that builds and operates commercial nuclear power plants or that directly provides customers heat or power.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "nuclear power industry",
+      "object_type": "Sector",
+      "evidence": "our primary business approach ... is unique in the nuclear power industry.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "financial losses",
+      "object_type": "Catalyst",
+      "evidence": "We are an early‑stage company with a history of financial losses (i.e., negative cash flows), and we expect to incur significant expenses and continuing financial losses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "operating losses",
+      "object_type": "Catalyst",
+      "evidence": "continue to incur operating losses for the foreseeable future",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "supply chain constraints",
+      "object_type": "Catalyst",
+      "evidence": "Our construction and delivery timeline estimates for our powerhouses, facilities, and other equipment may be extended due to a number of factors, including... supply chain constraints",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "construction delays",
+      "object_type": "Catalyst",
+      "evidence": "Our construction and delivery timeline estimates for our powerhouses, facilities, and other equipment may be extended due to a number of factors...",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "potential customers",
+      "object_type": "Counterparty",
+      "evidence": "deliver heat and electricity to potential customers",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "successful powerhouse construction",
+      "object_type": "Catalyst",
+      "evidence": "The success of our business will depend in large part on our ability to successfully construct our powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "fuel fabrication facility construction",
+      "object_type": "Catalyst",
+      "evidence": "The success of our business will also depend in part on our ability to construct fuel fabrication and recycling facilities.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "fuel recycling facility construction",
+      "object_type": "Catalyst",
+      "evidence": "The success of our business will also depend in part on our ability to construct fuel fabrication and recycling facilities.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "supply chain development",
+      "object_type": "Catalyst",
+      "evidence": "substantial development of new supply chains might be necessary.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "third-party supply quality",
+      "object_type": "Catalyst",
+      "evidence": "we cannot guarantee the level of quality of these third‑party supplies",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "NRC regulations",
+      "object_type": "Catalyst",
+      "evidence": "import and export requirements or limitations that might be stipulated by the NRC",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "DOE regulations",
+      "object_type": "Catalyst",
+      "evidence": "import and export requirements or limitations that might be stipulated by the ... DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "third-party contractors",
+      "object_type": "Counterparty",
+      "evidence": "We depend, and will continue to depend, on third‑party contractors to perform many of the essential activities needed to deploy our powerhouses.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "acquisition of Atomic Alchemy",
+      "object_type": "Catalyst",
+      "evidence": "Acquisitions, divestitures, or joint ventures, including our acquisition of Atomic Alchemy",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "Atomic Alchemy",
+      "object_type": "Company",
+      "evidence": "our acquisition of Atomic Alchemy",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "HALEU",
+      "object_type": "Technology",
+      "evidence": "Our powerhouses... are expected to rely at least in part on HALEU",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "plutonium-based fuels",
+      "object_type": "Technology",
+      "evidence": "Our powerhouses... are expected to rely at least in part on... plutonium-based fuels",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "recycled used nuclear fuel",
+      "object_type": "Technology",
+      "evidence": "rely at least in part on HALEU or plutonium-based fuels, either partially or for a period of time until recycled used nuclear fuel is available.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "HALEU availability",
+      "object_type": "Catalyst",
+      "evidence": "HALEU and plutonium-based fuels are not currently available at scale.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "plutonium-based fuel availability",
+      "object_type": "Catalyst",
+      "evidence": "HALEU and plutonium-based fuels are not currently available at scale.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "regulatory approval",
+      "object_type": "Catalyst",
+      "evidence": "Access to a domestic supply of HALEU or plutonium-based fuel requires regulatory approval",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "existing nuclear infrastructure",
+      "object_type": "Sector",
+      "evidence": "Existing commercial nuclear infrastructure, including enrichment facilities and fuel fabrication facilities... were designed and are currently licensed to produce uranium in pellet and rod form...",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "NRC licensing",
+      "object_type": "Catalyst",
+      "evidence": "Supplying fresh HALEU to our powerhouses could require... NRC licensing of, existing commercial uranium enrichment and fuel fabrication facilities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "HALEU supply limitations",
+      "object_type": "Catalyst",
+      "evidence": "Currently, HALEU for our commercial powerhouses is available only in limited quantities globally.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "DOE",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "Company",
+      "object_type": "Company",
+      "evidence": "In the U.S., HALEU can be sourced in small amounts from the DOE",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Centrus Energy Corp.",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "Company",
+      "object_type": "Company",
+      "evidence": "a small but growing supply is being produced domestically and made available at high prices by Centrus Energy Corp. (“Centrus”)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "high HALEU prices",
+      "object_type": "Catalyst",
+      "evidence": "made available at high prices by Centrus Energy Corp.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "U.S. Air Force",
+      "object_type": "Counterparty",
+      "evidence": "requirements set forth by the U.S. Air Force.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "U.S.",
+      "object_type": "Location",
+      "evidence": "Access to a domestic supply of HALEU or plutonium-based fuel requires regulatory approval",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "$700 million in funding for HALEU development",
+      "object_type": "Catalyst",
+      "evidence": "U.S. government initiatives, including $700 million in funding for HALEU development",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Energy Act of 2020",
+      "object_type": "Catalyst",
+      "evidence": "(supported by the Energy Act of 2020)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "Inflation Reduction Act of 2022",
+      "object_type": "Catalyst",
+      "evidence": "(supported by [...] the Inflation Reduction Act of 2022)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "DOE’s request for proposals to purchase low-enriched uranium (LEU)",
+      "object_type": "Catalyst",
+      "evidence": "the DOE’s request for proposals to purchase low-enriched uranium (LEU) from domestic sources on June 27, 2024",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "HALEU",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "$700 million in funding for HALEU development",
+      "object_type": "Catalyst",
+      "evidence": "$700 million in funding for HALEU development",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "HALEU",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "Energy Act of 2020",
+      "object_type": "Catalyst",
+      "evidence": "HALEU development (supported by the Energy Act of 2020)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "HALEU",
+      "subject_type": "Technology",
+      "relation": "BENEFITS_FROM",
+      "object": "Inflation Reduction Act of 2022",
+      "object_type": "Catalyst",
+      "evidence": "HALEU development (supported by [...] the Inflation Reduction Act of 2022)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "HALEU",
+      "object_type": "Technology",
+      "evidence": "the U.S. government may release feedstock, initially in the form of highly enriched uranium (HEU), that could be down-blended to HALEU for commercial use.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "release of HEU feedstock",
+      "object_type": "Catalyst",
+      "evidence": "It is possible that the U.S. government may release feedstock, initially in the form of highly enriched uranium (HEU)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "licensed third parties",
+      "subject_type": "Counterparty",
+      "relation": "OPERATES_IN",
+      "object": "U.S.",
+      "object_type": "Location",
+      "evidence": "limited to a few licensed third parties in the U.S.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "licensed third parties",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "HALEU",
+      "object_type": "Technology",
+      "evidence": "the ability to process HEU into HALEU is currently limited to a few licensed third parties in the U.S.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "licensed third parties",
+      "subject_type": "Counterparty",
+      "relation": "EXPOSED_TO",
+      "object": "regulatory approvals",
+      "object_type": "Catalyst",
+      "evidence": "these third parties may require regulatory approvals",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "licensed third parties",
+      "subject_type": "Counterparty",
+      "relation": "EXPOSED_TO",
+      "object": "infrastructure modifications",
+      "object_type": "Catalyst",
+      "evidence": "these third parties may require [...] infrastructure modifications",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "licensed third parties",
+      "subject_type": "Counterparty",
+      "relation": "EXPOSED_TO",
+      "object": "process changes",
+      "object_type": "Catalyst",
+      "evidence": "these third parties may require [...] process changes",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "industry participants",
+      "subject_type": "Counterparty",
+      "relation": "EXPOSED_TO",
+      "object": "NRC licenses",
+      "object_type": "Catalyst",
+      "evidence": "some industry participants may be slow to [...] obtain NRC licenses or other regulatory approvals",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "industry participants",
+      "subject_type": "Counterparty",
+      "relation": "EXPOSED_TO",
+      "object": "regulatory approvals",
+      "object_type": "Catalyst",
+      "evidence": "some industry participants may be slow to [...] obtain NRC licenses or other regulatory approvals",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "HALEU supplies",
+      "object_type": "Technology",
+      "evidence": "These challenges could impair our ability to secure adequate HALEU supplies on a predictable schedule and at an acceptable cost.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "plutonium",
+      "object_type": "Technology",
+      "evidence": "we are evaluating the use of alternative fuel materials, including plutonium [...] that may be made available by the U.S. government for use in advanced reactor applications.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "plutonium",
+      "object_type": "Technology",
+      "evidence": "plutonium [...] that may be made available by the U.S. government",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "advanced reactor applications",
+      "object_type": "Technology",
+      "evidence": "plutonium [...] for use in advanced reactor applications",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "U.S. government",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "plutonium-based fuels",
+      "object_type": "Technology",
+      "evidence": "Plutonium-based fuel supply originates from U.S. government reserves of plutonium",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "fuel certifications",
+      "object_type": "Catalyst",
+      "evidence": "the use of plutonium-based fuels may be subject to increased fuel certifications",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "regulatory uncertainty",
+      "object_type": "Catalyst",
+      "evidence": "the use of plutonium-based fuels may be subject to [...] regulatory uncertainty",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "cost recovery requirements",
+      "object_type": "Catalyst",
+      "evidence": "the use of plutonium-based fuels may be subject to [...] cost recovery requirements",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "secure transportation requirements",
+      "object_type": "Catalyst",
+      "evidence": "the use of plutonium-based fuels may be subject to [...] secure transportation requirements",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "security and proliferation concerns",
+      "object_type": "Catalyst",
+      "evidence": "the use of plutonium-based fuels may be subject to [...] security and proliferation concerns",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "HALEU",
+      "object_type": "Technology",
+      "evidence": "Delays in obtaining HALEU or plutonium-based fuels could impact key activities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "plutonium-based fuels",
+      "object_type": "Technology",
+      "evidence": "Delays in obtaining HALEU or plutonium-based fuels could impact key activities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "cost and scheduling uncertainties",
+      "object_type": "Catalyst",
+      "evidence": "potentially exposing us to cost and scheduling uncertainties.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "power and heat production",
+      "object_type": "Sector",
+      "evidence": "ability of our powerhouses to effectively compete in the market for power and heat production.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "fuel fabrication facilities",
+      "object_type": "Technology",
+      "evidence": "Building new fuel fabrication facilities [...] may take longer or cost more than we expect.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "plutonium-based fuel fabrication facilities",
+      "object_type": "Technology",
+      "evidence": "Building new fuel fabrication facilities (including plutonium-based fuel fabrication facilities)",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "fuel recycling facilities",
+      "object_type": "Technology",
+      "evidence": "Building [...] new fuel recycling facilities is challenging [...] may take longer or cost more than we expect.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "regulatory complexity",
+      "object_type": "Catalyst",
+      "evidence": "Building new fuel fabrication facilities [...] is challenging as a result of many factors, including regulatory and construction complexity",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "construction complexity",
+      "object_type": "Catalyst",
+      "evidence": "Building new fuel fabrication facilities [...] is challenging as a result of many factors, including regulatory and construction complexity",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "third-party",
+      "object_type": "Counterparty",
+      "evidence": "We have received initial third‑party cost estimates related to building our pilot scale fuel fabrication facility",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "pilot scale fuel fabrication facility",
+      "object_type": "Technology",
+      "evidence": "building our pilot scale fuel fabrication facility",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "commercial scale fuel fabrication facility",
+      "object_type": "Technology",
+      "evidence": "building our [...] new commercial scale fuel fabrication facility",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "fuel recycling facility",
+      "object_type": "Technology",
+      "evidence": "beginning to plan for construction of our first-of-a-kind new fuel recycling facility",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "capital and operational costs",
+      "object_type": "Catalyst",
+      "evidence": "Costs may ultimately be significantly higher than our current estimates, which may affect the marketability, capital and operational costs of our powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "U.S. national labs",
+      "object_type": "Counterparty",
+      "evidence": "Our estimates for a fuel recycling facility are based upon studies performed at the U.S. national labs",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "fuel recycling facilities",
+      "object_type": "Technology",
+      "evidence": "There is limited experience with licensing and constructing fuel recycling facilities at commercial scale in the U.S.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "suppliers",
+      "object_type": "Counterparty",
+      "evidence": "We rely on a limited number of suppliers for certain materials and supplied components",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "suppliers",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo",
+      "object_type": "Company",
+      "evidence": "suppliers for certain materials and supplied components",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "suppliers",
+      "object_type": "Counterparty",
+      "evidence": "We rely on a limited number of suppliers",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "powerhouses",
+      "object_type": "Technology",
+      "evidence": "sole use in our powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "radioisotopes facilities",
+      "object_type": "Technology",
+      "evidence": "sole use in our [...] radioisotopes facilities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "third-party vendors",
+      "object_type": "Counterparty",
+      "evidence": "We and our third‑party vendors may not be able to obtain sufficient materials",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "third-party vendors",
+      "object_type": "Counterparty",
+      "evidence": "We and our third‑party vendors may not be able to obtain sufficient materials",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "international suppliers",
+      "object_type": "Counterparty",
+      "evidence": "certain components may only be available from international suppliers.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "third-party manufacturers",
+      "object_type": "Counterparty",
+      "evidence": "will rely on third-party manufacturers and construction firms to build powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "construction firms",
+      "object_type": "Counterparty",
+      "evidence": "will rely on third-party manufacturers and construction firms to build powerhouses",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "third-party manufacturers",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo",
+      "object_type": "Company",
+      "evidence": "rely on third-party manufacturers [...] to build powerhouses, fuel fabrication facilities, recycling facilities, radioisotope facilities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "construction firms",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "Oklo",
+      "object_type": "Company",
+      "evidence": "rely on [...] construction firms to build powerhouses, fuel fabrication facilities, recycling facilities, radioisotope facilities",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "supplier",
+      "object_type": "Counterparty",
+      "evidence": "we are dependent on future supplier capability to meet production demands",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "third-party suppliers",
+      "object_type": "Counterparty",
+      "evidence": "transactions or arrangements that we expect to pursue may not be consummated with third-party suppliers on acceptable terms, or at all",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "manufacturer partners",
+      "object_type": "Counterparty",
+      "evidence": "degradation in the quality and processes of our manufacturer partners, may result in delays, cost overruns, or impairments",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "sanctions",
+      "object_type": "Catalyst",
+      "evidence": "the imposition of sanctions [...] on materials or supplied components for our facilities could have a material adverse effect on our operations.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "tariffs",
+      "object_type": "Catalyst",
+      "evidence": "the imposition of [...] tariffs [...] on materials or supplied components for our facilities could have a material adverse effect on our operations.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Oklo",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "import and export requirements changes",
+      "object_type": "Catalyst",
+      "evidence": "material changes in import and export requirements on a nation‑by‑nation basis, on materials or supplied components for our facilities could have a material adverse effect on our operations.",
+      "source_file": "10-K_Item1A.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "trade agreements",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "tariffs",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "interest rates",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "tax law",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "labor trends",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "fiscal policy",
+      "object_type": "Catalyst",
+      "evidence": "More specifically, factors such as trade agreements, tariffs, interest rates, tax law, labor trends, and fiscal policy could impact the cost to construct and operate our powerhouses, and even impact the future profitability of our operations.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "supply chain vulnerabilities",
+      "object_type": "Catalyst",
+      "evidence": "Supply chain vulnerabilities represent a critical area of macroeconomic risk for our business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "geopolitical tensions",
+      "object_type": "Catalyst",
+      "evidence": "Global disruptions—whether from geopolitical tensions, natural disasters, or public health crises—can severely impact the availability and cost of essential components for energy infrastructure.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "natural disasters",
+      "object_type": "Catalyst",
+      "evidence": "Global disruptions—whether from geopolitical tensions, natural disasters, or public health crises—can severely impact the availability and cost of essential components for energy infrastructure.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "public health crises",
+      "object_type": "Catalyst",
+      "evidence": "Global disruptions—whether from geopolitical tensions, natural disasters, or public health crises—can severely impact the availability and cost of essential components for energy infrastructure.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "global supply chain risks",
+      "object_type": "Catalyst",
+      "evidence": "Our reliance on supply networks for turbine components, electrical systems, and construction materials creates exposure to these global supply chain risks.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "inflation",
+      "object_type": "Catalyst",
+      "evidence": "Inflation remains a significant concern, particularly as it affects construction materials, specialized equipment, and labor costs throughout our project development cycle.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "economic growth and recession cycles",
+      "object_type": "Catalyst",
+      "evidence": "Economic growth and recession cycles directly correlate with energy demand across industrial, commercial, and residential sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "energy sector",
+      "object_type": "Sector",
+      "evidence": "Economic growth and recession cycles directly correlate with energy demand across industrial, commercial, and residential sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "industrial sector",
+      "object_type": "Sector",
+      "evidence": "Economic growth and recession cycles directly correlate with energy demand across industrial, commercial, and residential sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "commercial sector",
+      "object_type": "Sector",
+      "evidence": "Economic growth and recession cycles directly correlate with energy demand across industrial, commercial, and residential sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "residential sector",
+      "object_type": "Sector",
+      "evidence": "Economic growth and recession cycles directly correlate with energy demand across industrial, commercial, and residential sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "data center industry growth",
+      "object_type": "Sector",
+      "evidence": "Demand for energy in the U.S. is currently being driven by the explosive growth in the data center industry",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "AI deployment",
+      "object_type": "Technology",
+      "evidence": "Demand for energy in the U.S. is currently being driven by the explosive growth in the data center industry, particularly as AI deployment, cloud computing adoption, and digital transformation initiatives accelerate across sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "cloud computing adoption",
+      "object_type": "Technology",
+      "evidence": "Demand for energy in the U.S. is currently being driven by the explosive growth in the data center industry, particularly as AI deployment, cloud computing adoption, and digital transformation initiatives accelerate across sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "digital transformation initiatives",
+      "object_type": "Technology",
+      "evidence": "Demand for energy in the U.S. is currently being driven by the explosive growth in the data center industry, particularly as AI deployment, cloud computing adoption, and digital transformation initiatives accelerate across sectors.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "SUPPLIES_TO",
+      "object": "data center industry",
+      "object_type": "Sector",
+      "evidence": "Demand for energy in the U.S. is currently being driven by the explosive growth in the data center industry",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "EXPOSED_TO",
+      "object": "slowdown in AI data center market",
+      "object_type": "Catalyst",
+      "evidence": "Should power demand growth in the AI data center market slow, customer demand for our baseload low-carbon power could be negatively impacted.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "develop technologies",
+      "object_type": "Catalyst",
+      "evidence": "Research and development (“R&D”) expenses represent costs incurred to develop our technologies.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "recycling technology projects",
+      "object_type": "Catalyst",
+      "evidence": "We have several recycling technology projects awarded as R&D cost-share projects (the “cost-share projects”) through the DOE’s Advanced Research Projects Agency – Energy (“ARPA-E”) and the DOE Technology Commercialization Fund (“TCF”).",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "DOE Advanced Research Projects Agency – Energy (ARPA-E)",
+      "object_type": "Counterparty",
+      "evidence": "We have several recycling technology projects awarded as R&D cost-share projects (the “cost-share projects”) through the DOE’s Advanced Research Projects Agency – Energy (“ARPA-E”) and the DOE Technology Commercialization Fund (“TCF”).",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "PARTNERS_WITH",
+      "object": "DOE Technology Commercialization Fund (TCF)",
+      "object_type": "Counterparty",
+      "evidence": "We have several recycling technology projects awarded as R&D cost-share projects (the “cost-share projects”) through the DOE’s Advanced Research Projects Agency – Energy (“ARPA-E”) and the DOE Technology Commercialization Fund (“TCF”).",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "operating as a public company",
+      "object_type": "Catalyst",
+      "evidence": "in light of the increased costs associated with operating as a public company",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "OPERATES_IN",
+      "object": "multiple jurisdictions",
+      "object_type": "Location",
+      "evidence": "Income taxes consist of income taxes in jurisdictions in which we conduct business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 0.5
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "develop powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "Management expects that significant ongoing operating expenditures will be necessary to successfully implement our business plan, develop our powerhouses, acquire fuel for those powerhouses, develop our fuel fabrication and recycling facilities, and expand our radioisotope business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "acquire fuel for powerhouses",
+      "object_type": "Catalyst",
+      "evidence": "Management expects that significant ongoing operating expenditures will be necessary to successfully implement our business plan, develop our powerhouses, acquire fuel for those powerhouses, develop our fuel fabrication and recycling facilities, and expand our radioisotope business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "develop fuel fabrication facilities",
+      "object_type": "Catalyst",
+      "evidence": "Management expects that significant ongoing operating expenditures will be necessary to successfully implement our business plan, develop our powerhouses, acquire fuel for those powerhouses, develop our fuel fabrication and recycling facilities, and expand our radioisotope business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "develop recycling facilities",
+      "object_type": "Catalyst",
+      "evidence": "Management expects that significant ongoing operating expenditures will be necessary to successfully implement our business plan, develop our powerhouses, acquire fuel for those powerhouses, develop our fuel fabrication and recycling facilities, and expand our radioisotope business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "expand radioisotope business",
+      "object_type": "Catalyst",
+      "evidence": "Management expects that significant ongoing operating expenditures will be necessary to successfully implement our business plan, develop our powerhouses, acquire fuel for those powerhouses, develop our fuel fabrication and recycling facilities, and expand our radioisotope business.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "The Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "capital expenditures for deployment of planned facilities",
+      "object_type": "Catalyst",
+      "evidence": "capital expenditures related to deployment of our planned facilities of $33.2 million",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "The Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "issuance and sale of common stock",
+      "object_type": "Catalyst",
+      "evidence": "proceeds from the issuance and sale of shares of our common stock in connection with our underwritten public offerings and ATM programs of $1,263.6 million.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "The Company",
+      "subject_type": "Company",
+      "relation": "HAS_CATALYST",
+      "object": "acquisition of a business",
+      "object_type": "Catalyst",
+      "evidence": "The determination of fair value for the acquisition of a business in business combination requires the allocation of the purchase price to the various assets acquired and liabilities assumed at their respective fair values.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "Third-party specialists",
+      "subject_type": "Counterparty",
+      "relation": "SUPPLIES_TO",
+      "object": "The Company",
+      "object_type": "Company",
+      "evidence": "Due to the specialized nature of these calculations, we engage third-party specialists to assist management in evaluating our assumptions as well as appropriately measuring the fair value of assets acquired and liabilities assumed.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "The Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "Emerging Growth Company status",
+      "object_type": "Catalyst",
+      "evidence": "The Company is classified as an emerging growth company (“EGC”)... Therefore, we may take advantage of certain exemptions from various reporting requirements...",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    },
+    {
+      "subject": "The Company",
+      "subject_type": "Company",
+      "relation": "BENEFITS_FROM",
+      "object": "extended transition period for accounting standards",
+      "object_type": "Catalyst",
+      "evidence": "We intend to take advantage of the benefits of this extended transition period.",
+      "source_file": "10-K_Item7.txt",
+      "confidence": 1.0
+    }
+  ]
+}
