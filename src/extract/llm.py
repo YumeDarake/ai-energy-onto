@@ -1,8 +1,10 @@
 """Stage 3: Extract knowledge-graph triples from SEC 8-K filings via LLM.
 
 Provider is abstracted behind :class:`LLMProvider` so :class:`GeminiProvider`
-can be swapped for an Ollama or other provider without touching call sites.
-Only the free Google Gemini API is used — Anthropic API is prohibited.
+can be swapped for :class:`OllamaProvider` (local, no quota) or
+:class:`GroqProvider` (free-tier, separate quota from Gemini) without
+touching call sites. Only free/local providers are used — Anthropic API is
+prohibited.
 """
 
 from __future__ import annotations
@@ -34,6 +36,9 @@ _MAX_RETRIES = 3             # per-file call retry limit (network errors / 5xx)
 _RETRY_SLEEP_SEC = 8.0       # backoff between generic retries
 _RATELIMIT_SLEEP_SEC = 65.0  # sleep after HTTP 429 before retry
 _CHUNK_CHAR_LIMIT = 12_000   # 10-K sections (~30K chars) still 504'd whole; split into chunks this size
+_OLLAMA_NUM_CTX = 8192       # Ollama defaults to 4096 — too small for a 12K-char chunk + JSON output; truncation returns empty content
+_GROQ_RATE_LIMIT_SEC = 2.0   # Groq free tier: ≤30 RPM → 2 s minimum gap between calls
+_GROQ_REQUEST_TIMEOUT_SEC = 120.0  # groq SDK timeout unit is SECONDS (unlike genai's ms)
 
 _EXTRACTION_PROMPT = """\
 You are a financial knowledge-graph extractor. Read the SEC 8-K filing excerpt below and
@@ -162,6 +167,140 @@ class GeminiProvider:
                 else:
                     logger.error(
                         "LLM call failed after %d attempts: %s", _MAX_RETRIES, exc_str[:200]
+                    )
+
+        raise last_exc  # type: ignore[misc]
+
+
+class OllamaProvider:
+    """Local Ollama LLM provider (free, no daily quota).
+
+    No rate limiting or 429 backoff is needed since calls stay on localhost;
+    only a generic retry covers transient errors (e.g. model still loading).
+    """
+
+    def __init__(self, model: str, host: str | None = None) -> None:
+        """Initialise the Ollama client for an already-pulled local model.
+
+        Args:
+            model: Ollama model tag (e.g. ``"qwen3.5:9b"``); must be pulled
+                   beforehand via ``ollama pull <model>``.
+            host:  Ollama server URL; defaults to the client's built-in
+                   ``http://localhost:11434``.
+        """
+        import ollama
+
+        self._client = ollama.Client(host=host) if host else ollama.Client()
+        self._model = model
+
+    def extract_raw(self, prompt: str) -> str:
+        """Call the local Ollama model, retry up to :data:`_MAX_RETRIES` times.
+
+        Args:
+            prompt: Full extraction prompt with filing text embedded.
+
+        Returns:
+            Raw JSON string from the model.
+
+        Raises:
+            Exception: After all retries are exhausted.
+        """
+        last_exc: Exception | None = None
+        for attempt in range(1, _MAX_RETRIES + 1):
+            try:
+                response = self._client.chat(
+                    model=self._model,
+                    messages=[{"role": "user", "content": prompt}],
+                    format="json",
+                    think=False,
+                    options={"num_ctx": _OLLAMA_NUM_CTX},
+                )
+                return response["message"]["content"]
+            except Exception as exc:
+                last_exc = exc
+                if attempt < _MAX_RETRIES:
+                    logger.warning(
+                        "Ollama call attempt %d/%d failed (%s) — retry in %.0fs",
+                        attempt, _MAX_RETRIES, str(exc)[:120], _RETRY_SLEEP_SEC,
+                    )
+                    time.sleep(_RETRY_SLEEP_SEC)
+                else:
+                    logger.error(
+                        "Ollama call failed after %d attempts: %s", _MAX_RETRIES, str(exc)[:200]
+                    )
+
+        raise last_exc  # type: ignore[misc]
+
+
+class GroqProvider:
+    """Groq free-tier LLM provider (Llama 3.3 70B, JSON-mode structured output).
+
+    Features per-call timeout and capped retry with 429-aware backoff, same
+    pattern as :class:`GeminiProvider`.
+    """
+
+    def __init__(self, api_key: str, model: str) -> None:
+        """Initialise the Groq client with a hard per-request timeout.
+
+        Args:
+            api_key: Groq API key (from ``GROQ_API_KEY`` env var).
+            model:   Groq model ID (e.g. ``llama-3.3-70b-versatile``).
+        """
+        from groq import Groq
+
+        self._client = Groq(api_key=api_key, timeout=_GROQ_REQUEST_TIMEOUT_SEC)
+        self._model = model
+
+    def extract_raw(self, prompt: str) -> str:
+        """Call Groq, retry up to :data:`_MAX_RETRIES` times on failure.
+
+        Sleeps :data:`_GROQ_RATE_LIMIT_SEC` before every attempt and forces
+        JSON-mode structured output via ``response_format``.
+
+        Args:
+            prompt: Full extraction prompt with filing text embedded.
+
+        Returns:
+            Raw JSON string from the model.
+
+        Raises:
+            Exception: After all retries are exhausted.
+        """
+        last_exc: Exception | None = None
+        for attempt in range(1, _MAX_RETRIES + 1):
+            time.sleep(_GROQ_RATE_LIMIT_SEC)
+            try:
+                response = self._client.chat.completions.create(
+                    model=self._model,
+                    messages=[{"role": "user", "content": prompt}],
+                    response_format={"type": "json_object"},
+                )
+                return response.choices[0].message.content
+
+            except Exception as exc:
+                last_exc = exc
+                exc_str = str(exc)
+                is_429 = (
+                    "429" in exc_str
+                    or "quota" in exc_str.lower()
+                    or "rate" in exc_str.lower()
+                )
+
+                if is_429:
+                    logger.warning(
+                        "429 rate-limit on attempt %d/%d — sleeping %.0fs: %s",
+                        attempt, _MAX_RETRIES, _RATELIMIT_SLEEP_SEC, exc_str[:200],
+                    )
+                    time.sleep(_RATELIMIT_SLEEP_SEC)
+                elif attempt < _MAX_RETRIES:
+                    logger.warning(
+                        "Groq call attempt %d/%d failed (%s) — retry in %.0fs",
+                        attempt, _MAX_RETRIES, exc_str[:120], _RETRY_SLEEP_SEC,
+                    )
+                    time.sleep(_RETRY_SLEEP_SEC)
+                else:
+                    logger.error(
+                        "Groq call failed after %d attempts: %s", _MAX_RETRIES, exc_str[:200]
                     )
 
         raise last_exc  # type: ignore[misc]
@@ -355,14 +494,35 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
     Returns:
         Mapping of ticker → saved JSON path (only tickers with ≥1 triple included).
     """
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        logger.error("GEMINI_API_KEY not set in .env — Stage 3 skipped")
+    cfg = config.load()
+    provider_name = cfg.get("llm", {}).get("provider", "gemini")
+
+    provider: LLMProvider
+    if provider_name == "ollama":
+        ollama_model = cfg["llm"]["ollama_model"]
+        ollama_host = cfg["llm"].get("ollama_host")
+        logger.info("Using Ollama model: %s", ollama_model)
+        provider = OllamaProvider(model=ollama_model, host=ollama_host)
+    elif provider_name == "gemini":
+        api_key = os.getenv("GEMINI_API_KEY")
+        if not api_key:
+            logger.error("GEMINI_API_KEY not set in .env — Stage 3 skipped")
+            return {}
+        model = os.getenv("GEMINI_MODEL") or cfg["extract"]["gemini_model"]
+        logger.info("Using Gemini model: %s", model)
+        provider = GeminiProvider(api_key=api_key, model=model)
+    elif provider_name == "groq":
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            logger.error("GROQ_API_KEY not set in .env — Stage 3 skipped")
+            return {}
+        groq_model = os.getenv("GROQ_MODEL") or cfg["llm"]["groq_model"]
+        logger.info("Using Groq model: %s", groq_model)
+        provider = GroqProvider(api_key=api_key, model=groq_model)
+    else:
+        logger.error("Unknown llm.provider %r in config.yaml — Stage 3 skipped", provider_name)
         return {}
 
-    model = os.getenv("GEMINI_MODEL") or config.load()["extract"]["gemini_model"]
-    logger.info("Using Gemini model: %s", model)
-    provider = GeminiProvider(api_key=api_key, model=model)
     filings_dir: Path = config.path("filings")
     processed_dir: Path = config.path("processed")
     processed_dir.mkdir(parents=True, exist_ok=True)

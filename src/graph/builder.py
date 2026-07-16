@@ -67,6 +67,29 @@ _SELF_REFERENCE_TERMS = frozenset(
     ["company", "the company", "registrant", "reporting company"]
 )
 
+# Raw XBRL tag reference, e.g. "ifrs-full:ConstructionInProgressMember" or
+# "ccj:UraniumMember" — namespace (lowercase, hyphens ok) glued directly to a
+# CamelCase token with NO space around the colon. Real prose like
+# "(TSX: CCO; NYSE: CCJ)" has a space after the colon and does not match.
+_XBRL_TAG_PATTERN = re.compile(r"\b[a-z][a-z0-9]*(?:-[a-z0-9]+)*:[A-Z][A-Za-z0-9]*\b")
+
+
+def _is_xbrl_noise(evidence: str) -> bool:
+    """Return True if *evidence* is a raw XBRL tag reference, not filing prose.
+
+    iXBRL-tagged 10-K/40-F sections leave literal tag references (e.g.
+    "ifrs-full:LandAndBuildingsMember") in the extracted text; an LLM
+    sometimes turns these into fake "entities" (a balance-sheet line item
+    treated as a Sector/Company). Such triples are dropped before graph load.
+
+    Args:
+        evidence: A triple's ``evidence`` field.
+
+    Returns:
+        True if the evidence text contains an XBRL-shaped tag reference.
+    """
+    return bool(_XBRL_TAG_PATTERN.search(evidence))
+
 
 def _canonical(name: str, ticker: str | None = None) -> str:
     """Return a normalised entity name for use as Neo4j MERGE key.
@@ -291,12 +314,22 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, int]:
                     logger.warning("%s: 0 triples — skip", ticker)
                     print(f"[{ticker}] 0개 트리플 — 스킵", flush=True)
                     continue
+
+                triples = [t for t in result.triples if not _is_xbrl_noise(t.evidence)]
+                n_filtered = len(result.triples) - len(triples)
+                if n_filtered:
+                    logger.info(
+                        "%s: filtered %d XBRL-tag noise triple(s) out of %d",
+                        ticker, n_filtered, len(result.triples),
+                    )
+                    print(f"[{ticker}] XBRL 태그 노이즈 {n_filtered}개 필터링", flush=True)
+
                 print(
-                    f"[{ticker}] {len(result.triples)}개 트리플 -> Neo4j 적재 중...",
+                    f"[{ticker}] {len(triples)}개 트리플 -> Neo4j 적재 중...",
                     flush=True,
                 )
-                _load_ticker(session, ticker, result.triples)
-                counts[ticker] = len(result.triples)
+                _load_ticker(session, ticker, triples)
+                counts[ticker] = len(triples)
                 print(f"[{ticker}] DONE\n", flush=True)
             except Exception as exc:
                 logger.error("%s: load failed — %s", ticker, exc)

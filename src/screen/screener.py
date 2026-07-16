@@ -172,7 +172,8 @@ def run() -> Path | None:
             ta_score = ta["ta_score"] if ta is not None else 0
 
             extract_model = model_by_ticker.get(ticker, "unknown")
-            provisional = extract_model.endswith("lite")
+            confirmed_lite: list[str] = cfg["extract"].get("confirmed_lite_tickers", [])
+            provisional = extract_model.endswith("lite") and ticker not in confirmed_lite
 
             rows.append({
                 "ticker": ticker,

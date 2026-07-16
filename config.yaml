@@ -32,6 +32,12 @@ ta:
   bbands_period: 20
   bbands_std: 2.0
 
+llm:
+  provider: "groq"    # gemini | ollama | groq — Stage3 추출에 어떤 LLMProvider를 쓸지 결정
+  ollama_model: "qwen3.5:9b"  # provider: ollama일 때 사용할 로컬 모델 (ollama pull로 미리 받아둬야 함)
+  ollama_host: null           # 비워두면 기본 http://localhost:11434 사용
+  groq_model: "llama-3.3-70b-versatile"  # provider: groq일 때 사용할 모델. GROQ_API_KEY는 .env에 보관
+
 extract:
   gemini_model: "gemini-2.5-flash"  # 무료 티어 일일 20회/모델 한도 — GEMINI_MODEL env로 임시 override 가능
   model_by_ticker:            # Stage3 실제 추출 모델 기록 — processed JSON에 저장 안 되므로 여기서 수동 추적
@@ -40,9 +46,11 @@ extract:
     GEV: "gemini-2.5-flash"
     VRT: "gemini-2.5-flash"
     OKLO: "gemini-2.5-flash"    # 2026-07-14 flash로 재추출 완료 (101 -> 335 트리플)
-    SMR: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
-    CCJ: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
-    ETN: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
+    SMR: "gemini-2.5-flash-lite"   # 2026-07-16 확정 — 재추출 안 함 (아래 confirmed_lite_tickers 참고)
+    CCJ: "groq-llama-3.3-70b-versatile"   # 2026-07-16 — 일일 TPD 한도로 40-F_Item7 일부 청크 누락(81->32 트리플, XBRL 노이즈 필터 후)
+    ETN: "groq-llama-3.1-8b-instant"      # 2026-07-16 — 별도 토큰 버킷이라 당일 바로 추출 완료
+  confirmed_lite_tickers:    # flash-lite로 추출됐지만 품질 확인 후 확정 — screener에서 provisional 표기 제외
+    - "SMR"
 
 screen:
   rsi_oversold: 35
