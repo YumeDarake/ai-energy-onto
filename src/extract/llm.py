@@ -34,6 +34,7 @@ _REQUEST_TIMEOUT_MS = 120_000  # http_options timeout unit is MILLISECONDS; 120 
 _MAX_RETRIES = 3             # per-file call retry limit (network errors / 5xx)
 _RETRY_SLEEP_SEC = 8.0       # backoff between generic retries
 _RATELIMIT_SLEEP_SEC = 65.0  # sleep after HTTP 429 before retry
+_CHUNK_CHAR_LIMIT = 12_000   # 10-K sections (~30K chars) still 504'd whole; split into chunks this size
 
 _EXTRACTION_PROMPT = """\
 You are a financial knowledge-graph extractor. Read the SEC 8-K filing excerpt below and
@@ -171,6 +172,44 @@ class GeminiProvider:
 # Core extraction helpers
 # ---------------------------------------------------------------------------
 
+def _chunk_text(text: str, limit: int = _CHUNK_CHAR_LIMIT) -> list[str]:
+    """Split *text* into chunks of at most *limit* chars on paragraph boundaries.
+
+    Paragraphs (separated by blank lines) are packed greedily into chunks so
+    each chunk stays under *limit*. A single paragraph longer than *limit* is
+    hard-sliced since it can't be split further without losing meaning.
+
+    Args:
+        text:  Full section text to split.
+        limit: Maximum characters per chunk.
+
+    Returns:
+        List of text chunks; a single-element list if *text* already fits.
+    """
+    if len(text) <= limit:
+        return [text]
+
+    paragraphs = text.split("\n\n")
+    chunks: list[str] = []
+    current = ""
+    for para in paragraphs:
+        candidate = f"{current}\n\n{para}" if current else para
+        if len(candidate) <= limit:
+            current = candidate
+            continue
+        if current:
+            chunks.append(current)
+        if len(para) <= limit:
+            current = para
+        else:
+            for start in range(0, len(para), limit):
+                chunks.append(para[start:start + limit])
+            current = ""
+    if current:
+        chunks.append(current)
+    return chunks
+
+
 def _build_prompt(text: str, source_file: str) -> str:
     """Render the extraction prompt with filing text and source filename.
 
@@ -253,7 +292,12 @@ def extract_from_file(
 ) -> ExtractionResult | None:
     """Extract and validate triples from one filing text file.
 
-    Returns ``None`` when the LLM API call itself fails (network/timeout),
+    Large filings (10-K sections capped at 30K chars still trigger Gemini
+    504/503 errors) are split into :data:`_CHUNK_CHAR_LIMIT`-sized chunks
+    and extracted independently; triples from all chunks are merged. The
+    file is only treated as a failure if every chunk's API call fails.
+
+    Returns ``None`` when every chunk's LLM API call fails (network/timeout),
     so callers can distinguish a genuine API error from a response that
     simply contained zero valid triples.
 
@@ -263,16 +307,30 @@ def extract_from_file(
         provider:     :class:`LLMProvider` instance to invoke.
 
     Returns:
-        Validated :class:`ExtractionResult`, or ``None`` on API failure.
+        Validated :class:`ExtractionResult`, or ``None`` on total API failure.
     """
     text = filing_path.read_text(encoding="utf-8")
-    prompt = _build_prompt(text, filing_path.name)
-    try:
-        raw_json = provider.extract_raw(prompt)
-    except Exception as exc:
-        logger.error("%s [%s]: LLM call failed — %s", ticker, filing_path.name, exc)
+    chunks = _chunk_text(text)
+
+    all_triples: list[Triple] = []
+    chunk_successes = 0
+    for i, chunk in enumerate(chunks, start=1):
+        prompt = _build_prompt(chunk, filing_path.name)
+        try:
+            raw_json = provider.extract_raw(prompt)
+        except Exception as exc:
+            logger.error(
+                "%s [%s] chunk %d/%d: LLM call failed — %s",
+                ticker, filing_path.name, i, len(chunks), exc,
+            )
+            continue
+        chunk_successes += 1
+        chunk_result = _parse_response(raw_json, ticker, filing_path.name)
+        all_triples.extend(chunk_result.triples)
+
+    if chunk_successes == 0:
         return None  # None = API error; caller must NOT save this as "done"
-    return _parse_response(raw_json, ticker, filing_path.name)
+    return ExtractionResult(ticker=ticker, source_file=filing_path.name, triples=all_triples)
 
 
 # ---------------------------------------------------------------------------
@@ -280,12 +338,17 @@ def extract_from_file(
 # ---------------------------------------------------------------------------
 
 def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
-    """Extract triples from 8-K/6-K filings for each ticker and save per-ticker JSON.
+    """Extract triples from 8-K/6-K/10-K filings for each ticker and save per-ticker JSON.
 
-    Reads ``data/filings/{ticker}/8-K_*.txt`` (and ``6-K_*.txt``) files,
-    calls Gemini with timeout and retry, validates each triple against
-    :class:`Triple`, deduplicates exact (subject, relation, object) matches,
-    and writes combined results to ``data/processed/{ticker}.json``.
+    Reads ``data/filings/{ticker}/8-K_*.txt`` (``6-K_*.txt``, ``10-K_Item*.txt``,
+    ``40-F_Item*.txt``) files, calls Gemini with timeout and retry, validates each
+    triple against :class:`Triple`, deduplicates exact (subject, relation, object)
+    matches, and writes combined results to ``data/processed/{ticker}.json``.
+
+    Resume is per source file, not per ticker: any filing whose filename already
+    appears as a ``source_file`` in the existing JSON is skipped, so re-running
+    after adding new filing types (e.g. 10-K sections) to an already-processed
+    ticker only extracts the new files and merges them in.
 
     Args:
         tickers_subset: Tickers to process; defaults to all configured tickers.
@@ -308,16 +371,13 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
 
     for ticker in ticker_list:
         try:
-            # Resume: skip tickers already processed (non-empty JSON exists)
             dest = processed_dir / f"{ticker}.json"
+            existing_triples: list[Triple] = []
+            covered_files: set[str] = set()
             if dest.exists():
                 existing = json.loads(dest.read_text(encoding="utf-8"))
-                n = len(existing.get("triples", []))
-                if n > 0:
-                    print(f"[{ticker}] 이미 처리됨 ({n}개 트리플) -- 스킵", flush=True)
-                    logger.info("%s: already processed (%d triples) — skipping", ticker, n)
-                    results[ticker] = dest
-                    continue
+                existing_triples = [Triple.model_validate(t) for t in existing.get("triples", [])]
+                covered_files = {t.source_file for t in existing_triples}
 
             ticker_dir = filings_dir / ticker
             if not ticker_dir.exists():
@@ -334,11 +394,18 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
                 logger.warning("%s: no filing text files found — skip", ticker)
                 continue
 
-            total = len(filing_files)
-            all_triples: list[Triple] = []
+            pending_files = [fp for fp in filing_files if fp.name not in covered_files]
+            if not pending_files:
+                print(f"[{ticker}] 이미 처리됨 ({len(existing_triples)}개 트리플) -- 스킵", flush=True)
+                logger.info("%s: already processed (%d triples) — skipping", ticker, len(existing_triples))
+                results[ticker] = dest
+                continue
+
+            total = len(pending_files)
+            new_triples: list[Triple] = []
             api_successes = 0  # count files where the LLM actually responded
 
-            for i, fp in enumerate(filing_files, start=1):
+            for i, fp in enumerate(pending_files, start=1):
                 form_type = fp.stem.split("_")[0]
                 print(
                     f"[{ticker}] {form_type} {i}/{total} -> {fp.name} 추출 중...",
@@ -350,14 +417,14 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
                     print(f"[{ticker}] {form_type} {i}/{total} -> API 오류 (스킵)", flush=True)
                 else:
                     api_successes += 1
-                    all_triples.extend(result.triples)
+                    new_triples.extend(result.triples)
                     print(
                         f"[{ticker}] {form_type} {i}/{total} -> 완료 ({len(result.triples)}개 트리플)",
                         flush=True,
                     )
 
-            # Do NOT save if every single API call failed — treat as network failure,
-            # not as "processed with 0 triples", so the next run retries automatically.
+            # Do NOT save if every single new-file API call failed — treat as network
+            # failure, not as "processed", so the next run retries the same files.
             if api_successes == 0:
                 logger.error(
                     "%s: all %d LLM calls failed — JSON not saved, will retry next run",
@@ -366,11 +433,11 @@ def run(tickers_subset: list[str] | None = None) -> dict[str, Path]:
                 print(f"[{ticker}] FAILED: 모든 API 호출 실패 — 저장 안 함 (다음 실행에서 재시도)\n", flush=True)
                 continue
 
-            all_triples = _dedup_triples(all_triples)
+            all_triples = _dedup_triples(existing_triples + new_triples)
 
             combined = ExtractionResult(
                 ticker=ticker,
-                source_file=f"{total} 8-K files",
+                source_file=f"{len(filing_files)} filings",
                 triples=all_triples,
             )
             dest.write_text(combined.model_dump_json(indent=2), encoding="utf-8")
