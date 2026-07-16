@@ -31,11 +31,69 @@ ta:
 
 extract:
   gemini_model: "gemini-2.5-flash"  # 무료 티어 일일 20회/모델 한도 — GEMINI_MODEL env로 임시 override 가능
+  model_by_ticker:            # Stage3 실제 추출 모델 기록 — processed JSON에 저장 안 되므로 여기서 수동 추적
+    CEG: "gemini-2.5-flash"
+    VST: "gemini-2.5-flash"
+    GEV: "gemini-2.5-flash"
+    VRT: "gemini-2.5-flash"
+    OKLO: "gemini-2.5-flash-lite"  # 재추출 예정 — Stage5 순위 잠정
+    SMR: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
+    CCJ: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
+    ETN: "gemini-2.5-flash-lite"   # 재추출 예정 — Stage5 순위 잠정
 
 screen:
   rsi_oversold: 35
   rsi_overbought: 70
   min_avg_volume: 500000      # 최소 일평균 거래량
+
+  # --- 그래프 팩터: 발굴 축 (graph_score, 0~5) ---
+  hyperscaler_whitelist:       # 명명 AI 하이퍼스케일러/데이터센터 운영사 — 거래형 관계 발견 시 hyperscaler_deal_score 가점
+    - "Microsoft"
+    - "Meta Platforms"
+    - "Amazon Web Services"
+    - "Google"
+    - "Alphabet"
+    - "Oracle"
+    - "OpenAI"
+    - "CoreWeave"
+    - "Digital Realty"
+    - "Equinix"
+    - "xAI"
+  hyperscaler_deal_relations:  # 이 관계만 "거래"로 인정. OPERATES_IN(시장 소속)은 제외 — 계약이 아니라 카테고리 소속일 뿐
+    - "PARTNERS_WITH"
+    - "SUPPLIES_TO"
+    - "HAS_CATALYST"
+  hyperscaler_deal_cap: 2      # hyperscaler_deal_score 최댓값 (서로 다른 하이퍼스케일러 수 기준)
+  named_hyperscaler_mention_weight: 0.3  # OPERATES_IN 등 거래 아닌 명명 노출 — graph_score에는 합산 안 하고 참고 컬럼(named_hyperscaler_mention)에만 표기
+
+  cluster_keywords:            # Sector/Technology 노드 이름에 포함되면(대소문자 무시) 해당 테마 클러스터 소속으로 인정
+    nuclear:
+      - "nuclear"
+    smr:
+      - "small modular reactor"
+      - "smr"
+    datacenter_ai:
+      - "artificial intelligence"
+      - "data center"
+      - "hyperscale"
+    grid:
+      - "pjm"
+      - "ercot"
+      - "nyiso"
+      - "miso"
+      - "transmission"
+    uranium_fuel:
+      - "uranium"
+      - "fuel manufacturing"
+    power_equipment:
+      - "manufacturing"
+      - "switchgear"
+      - "power management"
+  cluster_score_cap: 3         # cluster_score 최댓값 (소속 테마 클러스터 수 기준, 6개 그룹 중 3개 이상이면 이미 강한 신호로 간주)
+
+  # --- 결정 매트릭스 컷오프 (그래프=발굴 축 vs TA=타이밍 축, 합산하지 않고 2축으로 판단) ---
+  graph_score_buy_threshold: 3  # graph_score(0~5) 이 값 이상이면 "발굴 축 High"
+  ta_score_buy_threshold: 2     # ta_score(0~4) 이 값 이상이면 "타이밍 축 High"
 
 paths:
   raw_price: "data/raw/price"

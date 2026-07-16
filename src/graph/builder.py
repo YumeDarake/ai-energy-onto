@@ -61,7 +61,14 @@ _SUFFIX_PATTERNS: list[re.Pattern[str]] = [
 ]
 
 
-def _canonical(name: str) -> str:
+# Generic self-reference terms filings use for "this company" — without a
+# ticker suffix these collapse into one shared node across unrelated tickers.
+_SELF_REFERENCE_TERMS = frozenset(
+    ["company", "the company", "registrant", "reporting company"]
+)
+
+
+def _canonical(name: str, ticker: str | None = None) -> str:
     """Return a normalised entity name for use as Neo4j MERGE key.
 
     Steps applied in order:
@@ -69,11 +76,15 @@ def _canonical(name: str) -> str:
     2. Remove parenthetical qualifiers: "(USA)", "(formerly …)"
     3. Remove leading "The " / "the "
     4. Iteratively strip trailing legal-entity suffixes until stable
+    5. Disambiguate generic self-reference terms ("Company", "Registrant", …)
+       with a ticker suffix so filings from different tickers don't collapse
+       into one shared node.
 
     The original name is preserved separately as a node property.
 
     Args:
-        name: Raw entity name from an extracted triple.
+        name:   Raw entity name from an extracted triple.
+        ticker: Source ticker, used to disambiguate self-reference terms.
 
     Returns:
         Normalised canonical name string.
@@ -94,6 +105,8 @@ def _canonical(name: str) -> str:
                 s = new_s
                 changed = True
                 break
+    if ticker and s.lower() in _SELF_REFERENCE_TERMS:
+        s = f"{s} ({ticker})"
     return s
 
 
@@ -162,8 +175,8 @@ def _merge_relation(tx, triple: Triple, ticker: str) -> None:
     rel = triple.relation
     assert rel in _VALID_RELATIONS, f"Unexpected relation type: {rel!r}"
 
-    s_name = _canonical(triple.subject)
-    o_name = _canonical(triple.object)
+    s_name = _canonical(triple.subject, ticker)
+    o_name = _canonical(triple.object, ticker)
     # Relation type is validated — safe to interpolate
     tx.run(
         f"MATCH (s:Entity {{name: $s}}) "
@@ -197,8 +210,8 @@ def _load_ticker(session, ticker: str, triples: list[Triple]) -> None:
     """
     with session.begin_transaction() as tx:
         for triple in triples:
-            _merge_entity(tx, _canonical(triple.subject), triple.subject, triple.subject_type)
-            _merge_entity(tx, _canonical(triple.object),  triple.object,  triple.object_type)
+            _merge_entity(tx, _canonical(triple.subject, ticker), triple.subject, triple.subject_type)
+            _merge_entity(tx, _canonical(triple.object, ticker),  triple.object,  triple.object_type)
         tx.commit()
 
     with session.begin_transaction() as tx:
