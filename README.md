@@ -74,7 +74,7 @@ regardless of how attractive its chart looks.
 ## Quickstart
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/YumeDarake/ai-energy-onto.git
 cd ai-energy-onto
 python -m venv .venv
 .venv\Scripts\activate          # Windows; use source .venv/bin/activate elsewhere
@@ -102,6 +102,15 @@ cp .env.example .env             # fill in API keys (see below)
    python -m src.screen.screener
    python -m src.decide.signal
    ```
+   `python main.py` runs all of the stages in one go.
+
+### Tests
+
+The tests use mocks, so they need no API keys, network access or Neo4j instance.
+
+```bash
+python -m pytest
+```
 
 ## Example Result: the Meta Platforms hub
 
@@ -159,6 +168,11 @@ at all, at the cost of running your own hardware.
 - Screening thresholds (`graph_score_buy_threshold`, `ta_score_buy_threshold`, cluster
   keyword lists) are hand-set heuristics, not validated against historical returns —
   there is no backtest in this pipeline.
+- Relation types do not separate signed deals from prospective ones, and the extractor's
+  confidence value is not used in scoring. OKLO's links to Meta and Equinix come from a
+  sentence about *prospective* customers (confidence 0.5) but count the same as CEG's
+  signed 20-year PPA (confidence 1.0). Without those two links OKLO's `graph_score`
+  would be 3 instead of 5; its decision would stay BUY.
 - Extraction quality varies by model: flash-lite and 8B-class models produce fewer,
   shallower triples than the 70B/flash-tier models on the same filing.
 - TA signals are single-bar technical rules (RSI/MACD/Bollinger/volume), not a trading
